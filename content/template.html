@@ -21,6 +21,7 @@
  --accent:#f0a14a; --accent-soft:#3a2a17; --soft:#1d2f37; --ok:#5cc48d; --bad:#f08079; --on-accent:#1a1206;
  --tech:#3cc0b4; --general:#7aa5f0; --extra:#c49ae6; color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
 .wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
 h1,h2,h3{font-family:var(--display);font-stretch:85%;letter-spacing:.005em;text-wrap:balance;margin:0}
@@ -100,6 +101,41 @@ tr.weak td{background:var(--accent-soft)}
 .ans.bad{color:var(--bad);border:1px solid var(--bad)}
 .ans.good{color:var(--ok);border:1px solid var(--ok);font-weight:600}
 .jump{font-weight:600}
+button.listen{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;font-size:.88rem;color:var(--c,var(--accent));border-color:currentColor;background:transparent}
+button.listen .ico{display:inline-flex}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.qhead .qid{margin:0}
+.speaking{outline:2px solid var(--accent);outline-offset:2px}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:2px solid var(--accent);box-shadow:0 -4px 16px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom,0px)}
+.pinner{max-width:820px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.plabel{font-weight:600;flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.pctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pctl select{flex:0 1 auto}
+body.has-player .wrap{padding-bottom:150px}
+button.dive{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;font-size:.88rem;background:transparent;color:var(--accent);border-color:var(--accent)}
+.dive .ico,.fab .ico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 .75rem var(--body)}
+.divepanel{border:1px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:10px 12px;margin:10px 0}
+.divehead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.divepanel textarea,.drawer textarea{width:100%;font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);resize:vertical}
+.diveout p,.ans-ai p{margin:6px 0}
+.diveout ul,.ans-ai ul{margin:6px 0;padding-left:20px}
+.ans-ai{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0}
+.youasked{font-weight:600;margin:10px 0 4px}
+.btnlink{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;padding:9px 14px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:inline-flex;align-items:center;gap:8px;background:var(--panel);color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+body.has-player .fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.drawer{position:fixed;top:env(safe-area-inset-top,0px);right:0;bottom:0;width:min(420px,100%);z-index:30;background:var(--bg);border-left:1px solid var(--line);box-shadow:-6px 0 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:6px;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.chatlog{flex:1;overflow-y:auto;min-height:0}
+.starters{display:flex;flex-wrap:wrap;gap:6px}
+.chip-btn{font-size:.85rem;padding:6px 10px;border-radius:999px}
+.fig.big{max-width:640px}
+ul.tips{background:var(--soft);border-radius:6px;padding:10px 12px 10px 30px;margin:10px 0}
+ul.figqs{padding-left:20px}
+ul.figqs li{margin:6px 0}
+.ansinline{color:var(--ok);font-weight:600}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
 .mode{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0;display:flex;flex-direction:column}
 .mode p{font-size:.9rem;color:var(--muted);margin:6px 0;flex:1}
@@ -115,7 +151,7 @@ th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-ali
 th{background:var(--soft);font-weight:600}
 td.mono{font-family:var(--mono);font-size:.85rem}
 footer{margin-top:36px;font-size:.82rem;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.pdot{animation:none}}
 </style>
 
 <div class="wrap">
@@ -137,6 +173,370 @@ const VIEWS = [...DATA.courses.map(c=>({id:c.id,name:c.name,sub:`${c.questions} 
 const $ = s=>document.querySelector(s);
 const h = (tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const k of kids.flat())if(k!=null)e.append(k);return e};
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- Read aloud ----------
+// Two voices: inside claude.ai the page can use Claude's own voice (tts capability);
+// everywhere else (the Windows app, other browsers) it uses the computer's built-in voices, offline.
+const Speech = (()=>{
+ const hasBrowser = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+ let tts = null;                       // Claude voice, when this view offers it
+ let queue=[], qi=0, token=0, active=null, timer=null, paused=false, gapPaused=false, hiEl=null, onDone=null;
+ let rate = +(store.get("hamprep-rate")||1), voiceName = store.get("hamprep-voice")||"";
+ const label = h("span",{class:"plabel"});
+ const msg = h("span",{class:"pmsg"});
+ const pauseBtn = h("button",{type:"button",text:"Pause",onclick:()=>paused?resume():pause()});
+ const rateSel = h("select",{id:"speech-rate","aria-label":"Reading speed"},[0.75,0.9,1,1.15,1.3,1.5].map(r=>h("option",{value:String(r),text:r+"x"})));
+ rateSel.value=String(rate);
+ rateSel.addEventListener("change",()=>{rate=+rateSel.value;store.set("hamprep-rate",rate);if(tts)tts.setRate?.(Math.min(1.5,Math.max(.7,rate))).catch(()=>{})});
+ const voiceSel = h("select",{id:"speech-voice","aria-label":"Voice"});
+ voiceSel.addEventListener("change",()=>{voiceName=voiceSel.value;store.set("hamprep-voice",voiceName)});
+ const bar = h("div",{class:"player",role:"region","aria-label":"Read aloud"},
+  h("div",{class:"pinner"},h("span",{class:"pdot","aria-hidden":"true"}),label,msg,
+   h("div",{class:"pctl"},pauseBtn,h("button",{type:"button",text:"Stop",onclick:()=>stop()}),rateSel,voiceSel)));
+ bar.hidden = true;
+ const sysVoices = ()=> hasBrowser ? speechSynthesis.getVoices().filter(v=>/^en(-|_|$)/i.test(v.lang)).sort((a,b)=>(b.lang==="en-US")-(a.lang==="en-US")||(b.localService-a.localService)) : [];
+ function fillVoices(){
+  if(tts){
+   const names={buttery:"Claude voice: Buttery",airy:"Claude voice: Airy",glassy:"Claude voice: Glassy",rounded:"Claude voice: Rounded"};
+   voiceSel.replaceChildren(...Object.entries(names).map(([v,t])=>h("option",{value:v,text:t})));
+   voiceSel.value = names[voiceName] ? voiceName : "buttery"; voiceSel.hidden=false; return;
+  }
+  const v = sysVoices();
+  voiceSel.replaceChildren(h("option",{value:"",text:"Default voice"}),...v.map(x=>h("option",{value:x.name,text:x.name.replace(/^Microsoft /,"").replace(/ - English.*$/,"")})));
+  voiceSel.value = v.some(x=>x.name===voiceName) ? voiceName : "";
+  voiceSel.hidden = v.length<2;
+ }
+ if(hasBrowser){ fillVoices(); speechSynthesis.addEventListener?.("voiceschanged",fillVoices); }
+ (async()=>{ try{ tts = window.claude&&window.claude.use ? await window.claude.use("tts") : null }catch(e){ tts=null }
+   if(tts){ fillVoices(); tts.onState?.(({state,reason})=>{ if(state==="idle" && (reason==="viewer_stopped"||reason==="not_granted"||reason==="hidden") && queue.length) stop(); }); } })();
+
+ // Turn study text into something that sounds right when spoken.
+ function spoken(t){
+  return String(t)
+   .replace(/\*\*/g,"")
+   .replace(/(\d)e-(\d+)/g,"$1 times ten to the minus $2")
+   .replace(/(\w)\^2\b/g,"$1 squared")
+   .replace(/10\^-(\d+)/g,"ten to the minus $1").replace(/10\^(\d+)/g,"ten to the $1")
+   .replace(/(\d)\s*-\s*(\d)/g,"$1 to $2")
+   .replace(/(\d):(\d)/g,"$1 to $2")
+   .replace(/\band\/or\b/g,"and or")
+   .replace(/\b([A-Z])\/([A-Z])\b/g,"$1 over $2")
+   .replace(/(\d)\s*\/\s*(\d)/g,"$1 over $2")
+   .replace(/\s\/\s/g," divided by ")
+   .replace(/\//g," and ")
+   .replace(/\s=\s/g," equals ")
+   .replace(/(^|\s)\+(\d)/g,"$1plus $2").replace(/(^|\s)-(\d)/g,"$1minus $2")
+   .replace(/\sx\s/g," times ")
+   .replace(/(\d)\s*W PEP\b/g,"$1 watts P E P").replace(/(\d)\s*W ERP\b/g,"$1 watts E R P").replace(/\bPEP\b/g,"P E P").replace(/\bERP\b/g,"E R P")
+   .replace(/\bdBi\b/g,"D B I").replace(/\bdBd\b/g,"D B D").replace(/\bdBm\b/g,"D B M").replace(/\bdB\b/g,"decibels")
+   .replace(/\bGHz\b/g,"gigahertz").replace(/\bMHz\b/g,"megahertz").replace(/\bkHz\b/g,"kilohertz").replace(/\bHz\b/g,"hertz")
+   .replace(/(\d)\s*W\b/g,"$1 watts").replace(/(\d)\s*V\b/g,"$1 volts").replace(/(\d)\s*A\b/g,"$1 amps")
+   .replace(/(\d)\s*cm\b/g,"$1 centimeters").replace(/(\d)\s*m\b/g,"$1 meters").replace(/(\d)\s*ft\b/g,"$1 feet")
+   .replace(/(\d)\s*pF\b/g,"$1 picofarads").replace(/(\d)\s*[uµ]F\b/g,"$1 microfarads").replace(/(\d)\s*[uµ]H\b/g,"$1 microhenries").replace(/(\d)\s*mH\b/g,"$1 millihenries")
+   .replace(/\bX([LC])\b/g,"X $1").replace(/\bR([F1-3])\b/g,"R $1")
+   .replace(/\bQ([A-Z])([A-Z])\b/g,"Q $1 $2")
+   .replace(/[·|#]/g,". ")
+   .replace(/\s+/g," ").trim();
+ }
+ // Browser voices: short pieces stop some browsers from cutting off long speech.
+ function pieces(t){
+  const out=[];
+  for(const sent of spoken(t).split(/(?<=[.!?;])\s+/)){
+   if(sent.length<=200){ if(sent) out.push(sent); continue; }
+   let cur=""; for(const part of sent.split(/(?<=,)\s+/)){ if((cur+" "+part).length>200 && cur){out.push(cur);cur=part}else cur=cur?cur+" "+part:part } if(cur) out.push(cur);
+  }
+  return out;
+ }
+ function highlight(el){ hiEl?.classList.remove("speaking"); hiEl=el||null; hiEl?.classList.add("speaking"); }
+ function next(){
+  const my = token;
+  if(qi>=queue.length){ const d=onDone; stop(); d&&d(); return; }
+  const it = queue[qi];
+  if(typeof it==="object"){
+   qi++;
+   if(it.show){ it.show(); return next(); }
+   if(it.el!==undefined){ highlight(it.el); if(it.el) it.el.scrollIntoView({block:"nearest",behavior:"smooth"}); return next(); }
+   if(it.pause){ if(paused){gapPaused=true;return} timer=setTimeout(()=>{timer=null;if(my===token)next()},it.pause/Math.max(rate,.5)); return; }
+   return next();
+  }
+  if(tts){
+   // Claude voice: hand over the run of text up to the next pause/marker as one reading (one line per piece of text).
+   const lines=[]; while(qi<queue.length && typeof queue[qi]==="string" && lines.length<90){ lines.push(queue[qi++]); }
+   const merged=[]; for(const l of lines){ const last=merged[merged.length-1]; if(last && (last+" "+l).length<=1500) merged[merged.length-1]=last+" "+l; else merged.push(l.slice(0,1900)); }
+   active = tts.speak(merged.map(text=>({text})),{voice:voiceSel.value||"buttery",rate:Math.min(1.5,Math.max(.7,rate)),language:"en"})
+    .then(()=>{ if(my===token){active=null;next()} })
+    .catch(e=>{ if(my!==token) return;
+      if(e&&e.code==="not_granted"){ msg.textContent="Reading aloud is turned off for this page."; setTimeout(stop,2500); return; }
+      if(e&&e.code==="stopped"){ stop(); return; }
+      if(e&&e.code==="no_gesture"){ msg.textContent="Press Listen again to start."; setTimeout(stop,2500); return; }
+      msg.textContent = e&&e.code==="rate_limited" ? "Too much reading for now. Try again in a little while." : "Couldn't read that aloud. Try again.";
+      setTimeout(stop,2500); });
+   return;
+  }
+  qi++;
+  const u = new SpeechSynthesisUtterance(it);
+  u.rate = rate; u.lang = "en-US";
+  const v = sysVoices().find(x=>x.name===voiceName); if(v){u.voice=v;u.lang=v.lang}
+  u.onend = u.onerror = ()=>{ if(active===u && my===token){ active=null; next(); } };
+  active = u; speechSynthesis.speak(u);
+ }
+ function speak(items, name, el, done){
+  if(!ok()) return;
+  stop();
+  token++;
+  queue = items.flatMap(x=>typeof x==="string" ? (tts ? [spoken(x)].filter(Boolean) : pieces(x)) : [x]);
+  qi=0; onDone=done||null; label.textContent = "Reading: "+name; msg.textContent="";
+  bar.hidden=false; document.body.classList.add("has-player");
+  highlight(el); next();
+ }
+ function pause(){ paused=true; pauseBtn.textContent="Resume"; if(timer){clearTimeout(timer);timer=null;gapPaused=true}
+  if(tts) tts.pause().catch(()=>{}); else if(active) speechSynthesis.pause(); }
+ function resume(){ paused=false; pauseBtn.textContent="Pause"; if(gapPaused){gapPaused=false;next();return}
+  if(tts) tts.resume().catch(()=>{}); else speechSynthesis.resume(); }
+ function stop(){
+  token++;
+  const wasTts = tts && queue.length;
+  active=null; queue=[]; qi=0; onDone=null; paused=false; gapPaused=false; pauseBtn.textContent="Pause";
+  if(timer){clearTimeout(timer);timer=null}
+  if(wasTts) tts.stop().catch(()=>{});
+  if(hasBrowser) speechSynthesis.cancel();
+  highlight(null); bar.hidden=true; document.body.classList.remove("has-player");
+ }
+ const ok = ()=>hasBrowser || !!tts;
+ return {get ok(){return ok()}, speak, stop, bar, spoken};
+})();
+document.body.append(Speech.bar);
+addEventListener("pagehide",()=>Speech.stop());
+
+const SPEAKER_SVG='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+// A "Listen" button. items() is called on click so it reads the current state.
+function listenBtn(text, name, items, el){
+ if(!Speech.ok) return null;
+ const ico=h("span",{class:"ico","aria-hidden":"true"}); ico.innerHTML=SPEAKER_SVG;
+ return h("button",{type:"button",class:"listen",onclick:e=>{e.preventDefault();e.stopPropagation();Speech.speak(items(),name,typeof el==="function"?el():el)}},ico,text);
+}
+
+// ---------- Claude: Deep dive and the Ask Claude tutor ----------
+// Inside claude.ai the page asks Claude directly (sample capability, on the viewer's own account).
+// Everywhere else (the Windows app) it opens a new Claude chat in the browser with the question filled in.
+const samplePromise = (async()=>{ try{ return window.claude&&window.claude.use ? await window.claude.use("sample") : null }catch(e){ return null } })();
+let sampleOff = false;   // set when the viewer declines or Claude isn't available here
+const claudeUrl = prompt => "https://claude.ai/new?q=" + encodeURIComponent(prompt.length>6000 ? prompt.slice(0,6000) : prompt);
+const SAMPLE_ERR = {
+ rate_limited:"Claude is busy for you right now (or you've reached your usage limit). Try again in a little while.",
+ session_expired:"Please sign in to Claude again, then try again.",
+ refused:"Claude couldn't answer that one. Try asking it a different way.",
+ empty_completion:"Claude didn't return an answer. Try asking a little differently.",
+ upstream_error:"The connection to Claude dropped. Try again.",
+};
+// Show Claude's answer as plain text with simple bullets and bold, never as HTML.
+function mdLite(text){
+ const frag=document.createDocumentFragment(); let ul=null;
+ const inline=(el,t)=>{ t.split(/(\*\*[^*]+\*\*)/).forEach(part=>{ if(/^\*\*[^*]+\*\*$/.test(part)) el.append(h("strong",{text:part.slice(2,-2)})); else if(part) el.append(part.replace(/^#+\s*/,"")); }); return el; };
+ for(const raw of String(text).split("\n")){
+  const line=raw.trim();
+  const m=line.match(/^([-*•]|\d+[.)])\s+(.*)$/);
+  if(m){ if(!ul){ul=h("ul",{});frag.append(ul)} ul.append(inline(h("li",{}),m[2])); continue; }
+  ul=null; if(line) frag.append(inline(h("p",{}),line));
+ }
+ return frag;
+}
+function figLabels(fig){
+ for(const list of Object.values(DATA.diagrams)) for(const d of list) if(d.fig===fig) return `${d.name}: ${d.what} Labels: `+d.parts.map(p=>`${p[0]} = ${p[1]}`).join("; ")+".";
+ return "";
+}
+async function figBlob(fig){ try{ const r=await fetch("figures/"+fig); return r.ok ? await r.blob() : null }catch(e){ return null } }
+
+// A Deep dive panel attached under some study material.
+// ctx(): {title, material, fig?, defaultAsk?}  c: the course
+function diveBtn(text, c, ctx, host){
+ return h("button",{type:"button",class:"dive",onclick:e=>{
+  e.preventDefault(); e.stopPropagation();
+  const box = typeof host==="function" ? host() : host;
+  const open = box.querySelector(":scope > .divepanel");
+  if(open){ open.remove(); return; }
+  box.append(divePanel(c, ctx()));
+ }},h("span",{class:"ico","aria-hidden":"true",text:"?"}),text);
+}
+function divePrompt(c, x, ask){
+ return `You are a patient, friendly ham radio license instructor. A student studying for the U.S. ${c.name} class exam (${c.pool.split(",")[0]}) is stuck on the study material below and wants a deeper explanation.\n`+
+  `Explain it in plain, simple English for a beginner. Use a short real-world example or comparison. If it's an exam question, explain why the correct answer is right and, briefly, why each wrong choice is wrong, then give a memory trick. Keep it under 250 words. Use short paragraphs or a few "- " bullet points; no headings or tables.\n`+
+  (x.fig ? `This involves an exam diagram. ${figLabels(x.fig)}\n` : "")+
+  `\nSTUDY MATERIAL (${x.title}):\n${x.material}\n\nWHAT THE STUDENT WANTS: ${ask || x.defaultAsk || "Explain this so I really understand it, and point out the part people usually get wrong."}`;
+}
+function divePanel(c, x){
+ const panel = h("div",{class:"divepanel",role:"region","aria-label":"Deep dive"});
+ const out = h("div",{class:"diveout"});
+ const ta = h("textarea",{id:"dive-ask-"+Math.random().toString(36).slice(2,8),rows:"2",placeholder:"What's confusing? (optional, e.g. \"why isn't it B?\")"});
+ const status = h("span",{class:"status"});
+ const askBtn = h("button",{type:"button",class:"primary",text:"Explain it"});
+ const stopBtn = h("button",{type:"button",text:"Stop"}); stopBtn.hidden=true;
+ const listen = listenBtn("Listen to the explanation","Deep dive",()=>[out.textContent]); if(listen) listen.hidden=true;
+ const turns = []; let ctl=null;
+ panel.append(
+  h("div",{class:"divehead"},h("b",{text:"Deep dive: "+x.title}),h("button",{type:"button",class:"close","aria-label":"Close deep dive",text:"Close",onclick:()=>{ctl?.abort();panel.remove()}})),
+  out,
+  h("label",{class:"sr",for:ta.id,text:"Your question"}),ta,
+  h("div",{class:"row",style:"margin:6px 0 0"},askBtn,stopBtn,listen,status));
+ stopBtn.onclick=()=>ctl?.abort();
+ askBtn.onclick = async ()=>{
+  const ask = ta.value.trim();
+  const sample = sampleOff ? null : await samplePromise;
+  if(!sample){   // Windows app (or Claude not available here): open a Claude chat in the browser instead
+   const prompt = divePrompt(c,x,ask);
+   out.replaceChildren(h("p",{text:"Deep dive opens a new Claude chat in your web browser with this question already filled in. Press Enter there to send it. You can keep asking follow-ups in that chat."}),
+    h("p",{},h("a",{class:"btnlink",href:claudeUrl(prompt),target:"_blank",rel:"noopener",text:"Open in Claude"})),
+    h("p",{class:"note",text:"Needs a free or paid Claude account. If the page opens empty, use Copy question and paste it in."}),
+    h("p",{},h("button",{type:"button",text:"Copy question",onclick:async ev=>{try{await navigator.clipboard.writeText(prompt);ev.target.textContent="Copied"}catch(err){ev.target.textContent="Copy failed"}}})));
+   return;
+  }
+  const content = turns.length ? (ask || "Can you explain that a different way?") : divePrompt(c,x,ask);
+  turns.push({role:"user",content});
+  ta.value=""; askBtn.disabled=true; stopBtn.hidden=false; if(listen) listen.hidden=true;
+  const ans = h("div",{class:"ans-ai"}); const q = turns.length>1 ? h("p",{class:"youasked",text:"You: "+(ask||"Explain it differently")}) : null;
+  if(q) out.append(q); out.append(ans);
+  status.textContent = "Thinking... (can take up to a minute)";
+  ctl = new AbortController();
+  try{
+   const opts = {signal:ctl.signal, onText:({text})=>{status.textContent="";ans.replaceChildren(mdLite(text))}};
+   if(turns.length>1) opts.cache=false;
+   if(x.fig && turns.length===1){ const lim=await sample.limits().catch(()=>null); if(lim&&lim.images){ const b=await figBlob(x.fig); if(b) opts.images=[b]; } }
+   const {text,truncated} = await sample(turns.length===1 ? content : turns, opts);
+   ans.replaceChildren(mdLite(text)); turns.push({role:"assistant",content:text});
+   status.textContent = truncated ? "The answer was cut short. Ask for the rest." : "";
+   askBtn.textContent="Ask a follow-up"; ta.placeholder="Ask a follow-up question";
+   if(listen) listen.hidden=false;
+  }catch(e){
+   turns.pop();
+   if(e&&e.text) ans.replaceChildren(mdLite(e.text)); else ans.remove(); if(q && !(e&&e.text)) q.remove();
+   if(e&&e.code==="cancelled"){ status.textContent="Stopped."; }
+   else if(e && ["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e.code)){ sampleOff=true; status.textContent="Claude isn't available here. Press Explain it again to open it in your browser instead."; }
+   else status.textContent = SAMPLE_ERR[e&&e.code] || SAMPLE_ERR.upstream_error;
+  }finally{ askBtn.disabled=false; stopBtn.hidden=true; ctl=null; }
+ };
+ setTimeout(()=>ta.focus({preventScroll:true}),0);
+ return panel;
+}
+
+// Ask Claude: an always-available study tutor for a back-and-forth conversation.
+function weakTopics(c){
+ const stats = store.get("hamprep-stats-"+c.id)||{};
+ const by={}; for(const q of POOL[c.id]){ const s=subOf(q); (by[s] ||= {m:0,n:0,miss:0}); by[s].n++; if((stats[q.id]||0)>=2) by[s].m++; if(stats[q.id]===-1) by[s].miss++; }
+ const seen = Object.keys(stats).length;
+ if(!seen) return "not known yet (they haven't practiced)";
+ return Object.entries(by).sort((a,b)=>(b[1].miss-a[1].miss)||(a[1].m/a[1].n-b[1].m/b[1].n)).slice(0,3).map(([k,v])=>`${k} ${c.subelements[k]} (${v.miss} missed, ${Math.round(v.m/v.n*100)}% mastered)`).join("; ");
+}
+function tutorRules(c){
+ const hist=(store.get("hamprep-scores-"+c.id)||[]).slice(-3);
+ return `You are the study tutor inside Embassy Ham License Prep, a patient and friendly ham radio instructor. The student is studying for the U.S. ${c.name} class license exam (${c.pool.split(",")[0]}; ${c.questions} questions, ${c.pass} correct to pass). `+
+  `Their weakest topics right now: ${weakTopics(c)}. Recent practice exam scores: ${hist.length?hist.join(", ")+" out of "+c.questions:"none yet"}.\n`+
+  `Help them understand, not just memorize. Explain in plain English with real-world examples, and keep answers under 200 words unless they ask for more. Use short paragraphs or "- " bullet points; no headings or tables. `+
+  `If they ask you to quiz them, ask one multiple-choice question at a time in the style of the real exam, wait for their answer, then explain. Stay accurate to current FCC Part 97 rules and the official question pool, and say so if you're not sure.`;
+}
+const Tutor = (()=>{
+ const fab = h("button",{type:"button",class:"fab",onclick:()=>toggle()},h("span",{class:"ico","aria-hidden":"true",text:"?"}),"Ask Claude");
+ const drawer = h("aside",{class:"drawer","aria-label":"Ask Claude"}); drawer.hidden=true;
+ const log = h("div",{class:"chatlog"});
+ const ta = h("textarea",{id:"tutor-input",rows:"2",placeholder:"Ask anything about ham radio or the exam"});
+ const send = h("button",{type:"button",class:"primary",text:"Send"});
+ const stopBtn = h("button",{type:"button",text:"Stop"}); stopBtn.hidden=true;
+ const status = h("span",{class:"status"});
+ const title = h("b",{});
+ let turns=[], course=null, ctl=null;
+ const starters = ["Quiz me on my weakest topic","Explain Ohm's Law simply","How do repeaters work?","What should I study next?"];
+ const starterRow = h("div",{class:"starters"},starters.map(t=>h("button",{type:"button",class:"chip-btn",text:t,onclick:()=>{ta.value=t;go()}})));
+ drawer.append(
+  h("div",{class:"divehead"},title,h("div",{class:"row",style:"margin:0;gap:6px"},
+    h("button",{type:"button",text:"New chat",onclick:()=>{ctl?.abort();turns=[];log.replaceChildren(intro());status.textContent=""}}),
+    h("button",{type:"button",class:"close","aria-label":"Close Ask Claude",text:"Close",onclick:()=>toggle(false)}))),
+  log, starterRow,
+  h("label",{class:"sr",for:"tutor-input",text:"Your message"}), ta,
+  h("div",{class:"row",style:"margin:6px 0 0"},send,stopBtn,status));
+ ta.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go()} });
+ send.onclick=()=>go(); stopBtn.onclick=()=>ctl?.abort();
+ function intro(){ return h("p",{class:"note",text:`Hi! I'm Claude, your ${course?course.name:""} study tutor. Ask me to explain anything, quiz you, or help with a question you missed.`}); }
+ function currentCourse(){ const id=location.hash.slice(1); return DATA.courses.find(c=>c.id===id) || DATA.courses.find(c=>c.id===(store.get("hamprep-lastcourse")||"tech")) || DATA.courses[0]; }
+ async function toggle(force){
+  const show = force!==undefined ? force : drawer.hidden;
+  drawer.hidden = !show; fab.setAttribute("aria-expanded",String(show));
+  if(!show) return;
+  const c = currentCourse();
+  if(c!==course){ course=c; turns=[]; log.replaceChildren(intro()); }
+  title.textContent = `Ask Claude: ${course.name} tutor`;
+  const sample = sampleOff ? null : await samplePromise;
+  if(!sample){
+   const prompt = tutorRules(course)+"\n\nStart by saying hi in one line and asking what I'd like help with.";
+   log.replaceChildren(
+    h("p",{text:"Ask Claude opens a Claude chat in your web browser, already set up as your study tutor. It knows which license you're studying and your weakest topics from this app."}),
+    h("p",{},h("a",{class:"btnlink",href:claudeUrl(prompt),target:"_blank",rel:"noopener",text:"Open my study tutor in Claude"})),
+    h("p",{class:"note",text:"Needs a free or paid Claude account. Press Enter in Claude to start. Come back here and open it again any time; it will include your latest weak topics."}),
+    h("p",{},h("button",{type:"button",text:"Copy tutor setup",onclick:async ev=>{try{await navigator.clipboard.writeText(prompt);ev.target.textContent="Copied. Paste it into Claude."}catch(err){ev.target.textContent="Copy failed"}}})));
+   starterRow.hidden=true; ta.hidden=true; send.hidden=true;
+   return;
+  }
+  starterRow.hidden = turns.length>0; ta.hidden=false; send.hidden=false;
+  setTimeout(()=>ta.focus({preventScroll:true}),0);
+ }
+ async function go(){
+  const text = ta.value.trim(); if(!text || send.disabled) return;
+  const sample = sampleOff ? null : await samplePromise; if(!sample){ toggle(true); return; }
+  ta.value=""; starterRow.hidden=true;
+  log.append(h("p",{class:"youasked",text:"You: "+text}));
+  const ans = h("div",{class:"ans-ai"}); log.append(ans); log.scrollTop=log.scrollHeight;
+  turns.push({role:"user",content:text});
+  send.disabled=true; stopBtn.hidden=false; status.textContent="Thinking...";
+  ctl = new AbortController();
+  try{
+   const {text:reply} = await sample([{role:"user",content:tutorRules(course)},...turns.slice(-16)],{cache:false,signal:ctl.signal,onText:({text})=>{status.textContent="";ans.replaceChildren(mdLite(text));log.scrollTop=log.scrollHeight}});
+   ans.replaceChildren(mdLite(reply)); turns.push({role:"assistant",content:reply}); status.textContent="";
+   const l = listenBtn("Listen","Claude's answer",()=>[reply]); if(l) ans.append(l);
+  }catch(e){
+   turns.pop(); if(e&&e.text) ans.replaceChildren(mdLite(e.text)); else ans.remove();
+   if(e&&e.code==="cancelled") status.textContent="Stopped.";
+   else if(e && ["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e.code)){ sampleOff=true; status.textContent=""; toggle(true); }
+   else status.textContent = SAMPLE_ERR[e&&e.code] || SAMPLE_ERR.upstream_error;
+  }finally{ send.disabled=false; stopBtn.hidden=true; ctl=null; log.scrollTop=log.scrollHeight; }
+ }
+ document.body.append(fab, drawer);
+ return {toggle};
+})();
+
+const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+
+// Diagram guide: each exam figure, every numbered part, and the questions that use it.
+function diagramGuide(c){
+ const list = DATA.diagrams[c.id]||[];
+ if(!list.length) return null;
+ return h("div",{},
+  h("h2",{text:"Diagram guide"}),
+  h("p",{class:"note",text:`These are the exact diagrams used on the ${c.name} exam. Each part is explained, and every exam question that uses the diagram is listed with its answer. Use Deep dive if a symbol still doesn't make sense.`}),
+  list.map((d,i)=>{
+   const qs = POOL[c.id].filter(q=>q.fig===d.fig);
+   const box = h("details",{class:"lesson diagram"});
+   if(i===0) box.open = true;
+   box.append(
+    h("summary",{},h("span",{class:"num",text:"FIG"}),h("h3",{text:`${d.name}: ${d.what.split(".")[0]}`})),
+    h("div",{class:"lbody"},
+     h("div",{class:"row",style:"margin:10px 0 0"},
+      listenBtn("Listen to this guide",d.name,()=>[`${d.name}.`,d.what,...d.parts.map(p=>`${p[0]}: ${p[1]}. ${p[2]}`),"Tips.",...d.tips,...(qs.length?["Exam questions about this diagram.",...qs.map(q=>`${q.q} Answer: ${q.a[q.c]}.`)]:[])],()=>box),
+      diveBtn("Deep dive",c,()=>({title:d.name,fig:d.fig,material:`${d.name}. ${d.what}\nParts: `+d.parts.map(p=>`${p[0]}: ${p[1]} (${p[2]})`).join("; ")+`\nQuestions that use it: `+qs.map(q=>`${q.id} ${q.q} Answer: ${q.a[q.c]}`).join(" | "),defaultAsk:"Walk me through this diagram slowly. How do I recognize each symbol, and how do I answer the exam questions about it?"}),()=>box.querySelector(".lbody"))),
+     h("p",{text:d.what}),
+     h("figure",{class:"fig big"},h("img",{src:"figures/"+d.fig,alt:d.name,loading:"lazy"})),
+     h("div",{class:"tbl"},h("table",{},h("thead",{},h("tr",{},h("th",{text:"Label"}),h("th",{text:"What it is"}),h("th",{text:"How to spot it"}))),
+      h("tbody",{},d.parts.map(p=>h("tr",{},h("td",{class:"mono",text:p[0]}),h("td",{},h("strong",{text:p[1]})),h("td",{text:p[2]})))))),
+     h("ul",{class:"tips"},d.tips.map(t=>h("li",{text:t}))),
+     qs.length ? h("div",{},h("h3",{text:`Exam questions that use ${d.name} (${qs.length})`,style:"margin-top:10px;font-size:1rem"}),
+      h("ul",{class:"figqs"},qs.map(q=>h("li",{},h("span",{class:"qid",text:q.id+"  "}),q.q,h("br",{}),h("span",{class:"ansinline",text:"Answer: "+q.a[q.c]}))))) : null,
+     h("p",{},h("a",{href:ytSearch(`ham radio ${d.name} explained`),target:"_blank",rel:"noopener",text:"Find videos about reading these symbols on YouTube"}))));
+   return box;
+  }));
+}
+
+const qDive = (q,pick)=>({title:"Question "+q.id, fig:q.fig||"",
+ material:`${q.q}\n${q.a.map((t,j)=>`${"ABCD"[j]}. ${t}`).join("\n")}\nCorrect answer: ${"ABCD"[q.c]}. ${q.a[q.c]}`+(pick>=0&&pick!==q.c?`\nThe student picked ${"ABCD"[pick]}. ${q.a[pick]}`:"")+(q.ref?`\nFCC rule reference: ${q.ref}`:""),
+ defaultAsk: pick>=0&&pick!==q.c ? `I picked ${"ABCD"[pick]}. Why is that wrong, and why is ${"ABCD"[q.c]} right?` : ""});
+const qSpeech = (q,n)=>[`Question ${n}.`, q.q, ...(q.fig?[`This question uses figure ${q.fig.replace(".png","").toUpperCase()}, shown on screen.`]:[]), ...q.a.map((t,j)=>`${"ABCD"[j]}. ${t}.`)];
+const aSpeech = q=>`The correct answer is ${"ABCD"[q.c]}. ${q.a[q.c]}.`;
 
 [["tech","Tech",0,33],["general","General",33,33],["extra","Extra",66,34]].forEach(([id,l,x,w])=>$("#segs").append(h("div",{class:"seg",style:`left:${x}%;width:${w}%;background:${COLORS[id]}`,text:l})));
 
@@ -170,20 +570,27 @@ function course(c){
   const mark=h("span",{class:"done-dot",text:done.has(i)?"Done":""});
   const cb=h("input",{type:"checkbox",id:`done-${c.id}-${i}`});cb.checked=done.has(i);
   cb.addEventListener("change",()=>{cb.checked?done.add(i):done.delete(i);store.set(doneKey,[...done]);mark.textContent=cb.checked?"Done":"";upd()});
-  return h("details",{class:"lesson"},
+  const lessonEl = h("details",{class:"lesson"});
+  lessonEl.append(
    h("summary",{},h("span",{class:"num",text:String(i+1).padStart(2,"0")}),h("h3",{text:l.title}),mark),
    h("div",{class:"lbody"},
+    h("div",{class:"row",style:"margin:10px 0 0"},listenBtn("Listen to this lesson",`Lesson ${i+1}: ${l.title}`,()=>[`Lesson ${i+1}. ${l.title}.`,"Key points.",...l.points,"Scenario.",l.scenario,"Memory hook.",l.hook,"Commonly missed.",l.missed],()=>lessonEl),
+     diveBtn("Deep dive",c,()=>({title:`Lesson ${i+1}: ${l.title}`,material:[...l.points,"Scenario: "+l.scenario,"Memory hook: "+l.hook,"Commonly missed: "+l.missed].join("\n")}),()=>lessonEl.querySelector(".lbody"))),
     h("ul",{},l.points.map(p=>h("li",{text:p}))),
     h("div",{class:"callout scenario"},h("b",{text:"Scenario"}),l.scenario),
     h("div",{class:"callout hook"},h("b",{text:"Memory hook"}),l.hook),
     h("div",{class:"callout missed"},h("b",{text:"Commonly missed"}),l.missed),
-    h("h3",{text:"Read more",style:"margin-top:12px;font-size:1rem"}),linkList(l.links),
+    h("h3",{text:"Read and watch more",style:"margin-top:12px;font-size:1rem"}),linkList([...l.links,{title:"Find more videos on this topic (YouTube search)",url:ytSearch(`ham radio ${c.name} license ${l.title}`)}]),
     h("label",{class:"check",for:`done-${c.id}-${i}`},cb,"Mark this lesson done")));
+  return lessonEl;
  });
  upd();
  return h("section",{style:`--c:${COLORS[c.id]}`},
   h("h2",{text:`${c.name} course`,style:"margin-top:8px"}),
   h("p",{class:"lede",text:c.tagline}),
+  h("div",{class:"row",style:"margin:4px 0"},
+   listenBtn("Listen to the course overview",`${c.name} overview`,()=>[`${c.name} course.`,c.tagline,`The exam has ${c.questions} questions. You need ${c.pass} correct to pass.`,"Prerequisite: "+c.prereq,"What it unlocks: "+c.unlocks,"Study plan.",...c.study_plan]),
+   listenBtn("Listen to all lessons",`All ${c.name} lessons`,()=>c.lessons.flatMap((l,i)=>[{el:document.querySelectorAll("details.lesson")[i]||null},`Lesson ${i+1}. ${l.title}.`,...l.points,"Scenario.",l.scenario,"Memory hook.",l.hook,"Commonly missed.",l.missed,{pause:900}]))),
   h("div",{class:"facts"},
    h("div",{class:"fact"},h("small",{text:"Exam"}),h("strong",{text:`${c.questions} questions`}),h("p",{text:c.element})),
    h("div",{class:"fact"},h("small",{text:"To pass"}),h("strong",{text:`${c.pass} correct`}),h("p",{text:`${Math.round(c.pass/c.questions*100)}% or better`})),
@@ -194,9 +601,13 @@ function course(c){
   h("p",{},h("a",{href:"#exam-"+c.id,class:"jump",text:"Jump to the practice exam (real test questions)",onclick:e=>{e.preventDefault();document.getElementById("exam-"+c.id).scrollIntoView({behavior:"smooth"})}})),
   h("div",{class:"row"},h("div",{class:"progress"},h("div",{class:"bar"},bar),ptxt)),
   h("h2",{text:"Study plan"}),h("ol",{class:"plan"},c.study_plan.map(s=>h("li",{text:s}))),
-  h("h2",{text:"Lessons"}),h("p",{class:"note",text:"Tap a lesson to open it. Each one has the key facts, a real-world scenario, a memory hook, and free links."}),lessons,
+  h("h2",{text:"Video lessons"}),h("p",{class:"note",text:"Free video courses on YouTube. They open in your web browser. Each lesson below also links to videos on its topic."}),
+  linkList([...c.videos,{title:`Search YouTube for more ${c.name} license videos`,url:ytSearch(`ham radio ${c.name} license exam course`)}]),
+  h("h2",{text:"Lessons"}),h("p",{class:"note",text:"Tap a lesson to open it. Each one has the key facts, a real-world scenario, a memory hook, free links and videos. Stuck? Press Deep dive."}),lessons,
+  diagramGuide(c),
   h("h2",{text:"Most commonly missed topics"}),h("p",{class:"note",text:DATA.note_missed}),
-  h("div",{class:"mt"},c.missed_topics.map(m=>h("div",{},h("h3",{text:m.topic}),h("p",{text:m.why}),linkList(m.links)))),
+  h("div",{class:"row",style:"margin:6px 0"},listenBtn("Listen to these topics","Commonly missed topics",()=>c.missed_topics.flatMap(m=>[m.topic+".",m.why]))),
+  h("div",{class:"mt"},c.missed_topics.map(m=>{const card=h("div",{},h("h3",{text:m.topic}),h("p",{text:m.why}),linkList(m.links));card.append(diveBtn("Deep dive",c,()=>({title:m.topic,material:`${m.topic}. ${m.why}`,defaultAsk:"Teach me this topic from scratch with an example, then give me one practice question like the exam would ask (answer at the end)."}),card));return card})),
   exam(c),
   h("h2",{text:"Exam day"}),h("ul",{},DATA.exam_day.map(s=>h("li",{text:s}))),
   linkList([{title:"HamStudy: find an exam session",url:"https://hamstudy.org/sessions"},{title:"ARRL: paying the FCC fee",url:"https://www.arrl.org/fcc-application-fee"},{title:"HamStudy flashcards and full practice exams",url:"https://hamstudy.org"}])
@@ -268,6 +679,8 @@ function exam(c){
   const topics = [...new Set(pool.map(subOf))].sort(sortIds);
   const topicSel = h("select",{id:"topic-"+c.id},h("option",{value:"",text:"All topics"}),topics.map(t=>h("option",{value:t,text:`${t} ${c.subelements[t]||""}`})));
   const miss = missedIds().length;
+  const gapSel = h("select",{id:"gap-"+c.id,"aria-label":"Thinking time"},[3,5,8,12].map(n=>h("option",{value:String(n*1000),text:`${n} sec to think`})));
+  gapSel.value = String(store.get("hamprep-gap")||5000); gapSel.addEventListener("change",()=>store.set("hamprep-gap",+gapSel.value));
   const mbar = h("i",{style:`width:${r.pct}%`});
   wrap.replaceChildren(
    h("h2",{text:"Practice and study (real test questions)"}),
@@ -280,6 +693,8 @@ function exam(c){
     h("div",{class:"mode"},h("h3",{text:"2. Practice exam"}),h("p",{text:`A full ${c.questions}-question exam built exactly like the real one. A new mix every time. Graded at the end with a topic breakdown.`}),
      h("div",{class:"row"},h("button",{class:"primary",text:`Start a practice exam`,onclick:()=>take(drawExam(c.id),"exam",study.checked)})),
      h("label",{class:"check",for:"study-"+c.id},study,"Show the answer after each question")),
+    Speech.ok ? h("div",{class:"mode"},h("h3",{text:"Listen and learn"}),h("p",{text:"Hands-free, for the car or a walk. Reads a question and its four answers, pauses so you can answer in your head, then reads the right answer. Uses the Smart study order and topic you picked."}),
+     h("div",{class:"row"},gapSel,h("button",{class:"primary",text:"Start listening",onclick:()=>listenLearn(smartSet(topicSel.value),+gapSel.value)}))) : null,
     h("div",{class:"mode"},h("h3",{text:"3. Fix my misses"}),h("p",{text:"Only the questions you got wrong last time you saw them. Each one you get right comes off the list."}),
      h("div",{class:"row"},h("button",{class:"primary",text:`Drill missed (${miss})`,onclick:()=>take(shuffle(missedIds().map(i=>byId[i])).slice(0,50),"study",true),...(miss?{}:{disabled:""})})))
    ),
@@ -287,6 +702,28 @@ function exam(c){
    h("details",{class:"reset"},h("summary",{text:"Start over"}),h("p",{class:"note",text:"Clears your progress, missed list and scores for this course on this device."}),
     h("button",{text:"Clear my progress",onclick:()=>{for(const k in stats)delete stats[k];save();store.set(histKey,[]);start()}}))
   );
+ }
+
+
+ // Hands-free audio study: question, choices, thinking pause, answer. Shows each card as it is read.
+ function listenLearn(qs, gap){
+  const card = h("div",{class:"q"});
+  const status = h("span",{class:"status"});
+  const show = (q,i,reveal)=>{
+   status.textContent = `${i+1} of ${qs.length}`;
+   card.replaceChildren(h("div",{class:"qid",text:`${i+1} of ${qs.length}  ·  ${q.id}`}),h("p",{text:q.q}),figureEl(q),
+    h("div",{class:"opts"},q.a.map((t,j)=>h("button",{type:"button",disabled:"",class:reveal&&j===q.c?"right":"",text:`${"ABCD"[j]}. ${t}`}))),
+    reveal?h("div",{class:"why",text:`Answer: ${"ABCD"[q.c]}. ${q.a[q.c]}`}):null);
+  };
+  wrap.replaceChildren(
+   h("h2",{text:"Listen and learn"}),
+   h("p",{class:"note",text:"Answer each one in your head before the answer is read. Use the bar at the bottom to pause, change speed or stop. This mode doesn't change your Smart study progress; use Smart study to lock in what you learned."}),
+   h("div",{class:"row"},status,h("button",{text:"Stop and go back",onclick:()=>{Speech.stop();start()}})),
+   card);
+  const items = qs.flatMap((q,i)=>[{show:()=>show(q,i,false)},{el:card},...qSpeech(q,i+1),{pause:gap},{show:()=>show(q,i,true)},aSpeech(q),{pause:1500}]);
+  items.push("That's the end of this set. Nice work.");
+  Speech.speak(items,"Listen and learn",card,()=>start());
+  wrap.scrollIntoView({behavior:"smooth",block:"start"});
  }
 
  function take(qs, kind, instant){
@@ -310,20 +747,23 @@ function exam(c){
     if(instant){
      const ok=j===q.c; if(ok) right++; record(q,ok);
      btns.forEach((b,k)=>{b.disabled=true;b.classList.remove("picked");if(k===q.c)b.classList.add("right");else if(k===j)b.classList.add("wrong")});
-     fb.textContent = ok ? "Correct." : `Not quite. The answer is ${"ABCD"[q.c]}: ${q.a[q.c]}`; fb.hidden=false;
+     fb.replaceChildren(ok ? "Correct. " : `Not quite. The answer is ${"ABCD"[q.c]}: ${q.a[q.c]}. `, diveBtn("Deep dive",c,()=>qDive(q,j),qEl)); fb.hidden=false;
     }
     updCount();
    }}));
-   return h("div",{class:"q"},
-    h("div",{class:"qid",text:`${i+1} of ${qs.length}  ·  ${q.id}`}),
+   const qEl = h("div",{class:"q"});
+   qEl.append(
+    h("div",{class:"qhead"},h("div",{class:"qid",text:`${i+1} of ${qs.length}  ·  ${q.id}`}),
+     listenBtn("Listen",`Question ${i+1}`,()=>[...qSpeech(q,i+1),...(instant&&picks[i]>=0?[aSpeech(q)]:[])],qEl)),
     h("p",{text:q.q}), figureEl(q), h("div",{class:"opts"},btns), fb);
+   return qEl;
   });
   updCount();
   const title = {exam:"Practice exam",study:"Study session"}[kind];
   wrap.replaceChildren(
    h("h2",{text:title}),
    h("p",{class:"note",text:kind==="exam"?`Pass with ${c.pass} of ${c.questions} correct. There's no time limit on the real test, so take your time and read every answer.`:"Read all four answers before you pick. When you miss one, read the right answer out loud once; it sticks better."}),
-   h("div",{class:"row"},count,h("button",{text:"Quit",onclick:start})),
+   h("div",{class:"row"},count,h("button",{text:"Quit",onclick:()=>{Speech.stop();start()}})),
    ...items,
    h("div",{class:"row"},grade,confirmMsg)
   );
@@ -342,6 +782,14 @@ function exam(c){
   const passed = right>=c.pass;
   const r = readiness();
   const subs = Object.keys(bySub).sort(sortIds);
+  const reviewEls = wrong.map(([q,p],k)=>{
+   const el = h("div",{class:"q"});
+   el.append(h("div",{class:"qhead"},h("div",{class:"qid",text:q.id+(q.ref?"  ·  Rule "+q.ref:"")}),h("div",{class:"row",style:"margin:0;gap:6px"},listenBtn("Listen",`Missed question ${k+1}`,()=>[q.q,aSpeech(q)],el),diveBtn("Deep dive",c,()=>qDive(q,p),el))),
+     h("p",{text:q.q}), figureEl(q),
+     h("div",{class:"ans bad",text:p>=0?`Your answer: ${"ABCD"[p]}. ${q.a[p]}`:"You left this one blank."}),
+     h("div",{class:"ans good",text:`Correct: ${"ABCD"[q.c]}. ${q.a[q.c]}`}));
+   return el;
+  });
   const weakest = subs.filter(s=>bySub[s].ok<bySub[s].n).sort((a,b)=>bySub[a].ok/bySub[a].n-bySub[b].ok/bySub[b].n)[0];
   wrap.replaceChildren(
    h("h2",{text:kind==="exam"?"Your result":"Session results"}),
@@ -356,12 +804,9 @@ function exam(c){
     weakest?h("button",{class:"primary",text:`Smart study: ${weakest} ${c.subelements[weakest]||""}`,onclick:()=>take(smartSet(weakest),"study",true)}):null,
     h("button",{class:weakest?"":"primary",text:"Take another exam",onclick:()=>take(drawExam(c.id),"exam",!!store.get(studyKey))}),
     h("button",{text:"Back",onclick:start})),
-   wrong.length ? h("h3",{text:`Review what you missed (${wrong.length})`,style:"margin-top:16px"}) : h("p",{class:"note",text:"Perfect score. Nothing to review."}),
-   ...wrong.map(([q,p])=>h("div",{class:"q"},
-     h("div",{class:"qid",text:q.id+(q.ref?"  ·  Rule "+q.ref:"")}),
-     h("p",{text:q.q}), figureEl(q),
-     h("div",{class:"ans bad",text:p>=0?`Your answer: ${"ABCD"[p]}. ${q.a[p]}`:"You left this one blank."}),
-     h("div",{class:"ans good",text:`Correct: ${"ABCD"[q.c]}. ${q.a[q.c]}`})))
+   wrong.length ? h("div",{class:"row",style:"margin-top:16px"},h("h3",{text:`Review what you missed (${wrong.length})`}),
+     listenBtn("Listen to all of them","Missed questions",()=>wrong.flatMap(([q],k)=>[{el:reviewEls[k]},`Question ${k+1}.`,q.q,aSpeech(q),{pause:1200}]))) : h("p",{class:"note",text:"Perfect score. Nothing to review."}),
+   ...reviewEls
   );
   wrap.scrollIntoView({behavior:"smooth",block:"start"});
  }
@@ -370,6 +815,12 @@ function exam(c){
  return wrap;
 }
 
+const BANDS=[
+ ["Technician HF (200 W PEP)","CW only: 3.525-3.600, 7.025-7.125, 21.025-21.200. 10 m: 28.000-28.300 CW/RTTY/data, 28.300-28.500 CW and SSB voice."],
+ ["General voice","1.800-2.000 | 3.800-4.000 | 7.175-7.300 | 14.225-14.350 | 18.110-18.168 | 21.275-21.450 | 24.930-24.990 | 28.300-29.700"],
+ ["General 30 m and 60 m","30 m: CW/data only, 200 W PEP. 60 m: 5351.5-5366.5 kHz at 9.15 W ERP, plus 5332, 5348, 5373, 5405 kHz channels at 100 W ERP."],
+ ["Extra only","CW/data: 3.500-3.525, 7.000-7.025, 14.000-14.025, 21.000-21.025. Voice: 3.600-3.700, 14.150-14.175, 21.200-21.225. 7.125-7.175 Extra and Advanced."],
+ ["Sideband rule","LSB below 10 MHz, USB at 10 MHz and above. 60 m uses USB."]];
 function cheat(){
  const ch=DATA.cheat;
  const tbl=(head,rows,monoCol)=>h("div",{class:"tbl"},h("table",{},h("thead",{},h("tr",{},head.map(t=>h("th",{text:t})))),h("tbody",{},rows.map(r=>h("tr",{},r.map((x,i)=>h("td",{class:i===monoCol?"mono":"",text:x})))))));
@@ -377,27 +828,30 @@ function cheat(){
   h("h2",{text:"Cheat sheet",style:"margin-top:8px"}),
   h("p",{class:"lede",text:"Formulas, prefixes, Q signals and band edges for all three exams. For study only; notes aren't allowed in the exam room."}),
   pdfRow("cheat","cheat sheet"),
+  h("div",{class:"row",style:"margin:4px 0"},listenBtn("Listen to the cheat sheet","Cheat sheet",()=>[
+   "Formulas.",...ch.formulas.map(([a,b])=>`${a}: ${b.split("|").map(x=>x.trim()).join(". Or, ")}.`),
+   "Metric prefixes.",...ch.prefixes.map(([a,b,m])=>`${a}, symbol ${b==="u"?"u, for micro":b}, means ${m}.`),
+   "Q signals.",...ch.qsignals.map(([a,b])=>`${a}: ${b}`),
+   "Band edges.",...BANDS.map(([a,b])=>`${a}: ${b}`)]),
+   diveBtn("Ask about this sheet",DATA.courses[0],()=>({title:"Cheat sheet",material:[...ch.formulas.map(r=>r.join(": ")),...ch.qsignals.map(r=>r.join(": ")),...BANDS.map(r=>r.join(": "))].join("\n"),defaultAsk:"Pick the three formulas people use most on the exams and show me how to use each with a worked example."}),()=>document.getElementById("cheat-dive"))),
+  h("div",{id:"cheat-dive"}),
   h("h2",{text:"Formulas"}),tbl(["Topic","Formula"],ch.formulas,1),
   h("h2",{text:"Metric prefixes"}),tbl(["Prefix","Symbol","Multiplier"],ch.prefixes,2),
   h("h2",{text:"Q signals"}),tbl(["Signal","Meaning"],ch.qsignals,0),
   h("h2",{text:"Band edges"}),
-  tbl(["License","Segments (MHz)"],[
-   ["Technician HF (200 W PEP)","CW only: 3.525-3.600, 7.025-7.125, 21.025-21.200. 10 m: 28.000-28.300 CW/RTTY/data, 28.300-28.500 CW and SSB voice."],
-   ["General voice","1.800-2.000 | 3.800-4.000 | 7.175-7.300 | 14.225-14.350 | 18.110-18.168 | 21.275-21.450 | 24.930-24.990 | 28.300-29.700"],
-   ["General 30 m and 60 m","30 m: CW/data only, 200 W PEP. 60 m: 5351.5-5366.5 kHz at 9.15 W ERP, plus 5332, 5348, 5373, 5405 kHz channels at 100 W ERP."],
-   ["Extra only","CW/data: 3.500-3.525, 7.000-7.025, 14.000-14.025, 21.000-21.025. Voice: 3.600-3.700, 14.150-14.175, 21.200-21.225. 7.125-7.175 Extra and Advanced."],
-   ["Sideband rule","LSB below 10 MHz, USB at 10 MHz and above. 60 m uses USB."]],-1),
+  tbl(["License","Segments (MHz)"],BANDS,-1),
   linkList([{title:"ARRL frequency allocations and band chart",url:"https://www.arrl.org/frequency-allocations"},{title:"ARRL: 60-meter changes effective Feb 13, 2026",url:"https://www.arrl.org/news/view/new-60-meter-frequencies-available-as-of-february-13"}])
  );
 }
 
 function render(){
  const want=location.hash.slice(1);const id=VIEWS.some(v=>v.id===want)?want:"tech";
+ if(id!=="cheat") store.set("hamprep-lastcourse",id);
  $("#tabs").replaceChildren(...VIEWS.map(v=>{const a=h("a",{href:"#"+v.id,style:`--c:${COLORS[v.id]}`},h("b",{text:v.name}),h("span",{text:v.sub}));if(v.id===id)a.setAttribute("aria-current","page");return a}));
  $("#needle").style.left={tech:"16%",general:"50%",extra:"83%",cheat:"97%"}[id];
  const c=DATA.courses.find(c=>c.id===id);
  $("#view").replaceChildren(c?course(c):cheat());
 }
-addEventListener("hashchange",()=>{render();scrollTo({top:0})});
+addEventListener("hashchange",()=>{Speech.stop();render();scrollTo({top:0})});
 render();
 </script>

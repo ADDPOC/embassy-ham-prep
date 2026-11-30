@@ -69,6 +69,27 @@ def draw_exam(cid, seed):
         groups.setdefault(row[0][:3], []).append(row)
     return [rnd.choice(groups[g]) for g in sorted(groups, key=sort_key)]
 
+def diagram_guide(c):
+    diags = D["diagrams"].get(c["id"], [])
+    if not diags: return []
+    st = [PageBreak(), P("Diagram guide", "h1"),
+          P("These are the exact diagrams used on the exam. Every part is explained, with each exam question that uses the diagram and its answer.", "small")]
+    for d in diags:
+        img = Image(os.path.join(FIG_DIR, d["fig"]))
+        w = min(4.6 * inch, img.imageWidth); img.drawHeight = img.imageHeight * w / img.imageWidth; img.drawWidth = w
+        rows = [[P("<b>Label</b>", "box"), P("<b>What it is</b>", "box"), P("<b>How to spot it</b>", "box")]] + \
+               [[P(esc(a), "box"), P(f"<b>{esc(b)}</b>", "box"), P(esc(t), "box")] for a, b, t in d["parts"]]
+        t = Table(rows, colWidths=[0.9 * inch, 2.0 * inch, 4.0 * inch])
+        t.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), SOFT), ("GRID", (0,0), (-1,-1), 0.4, colors.HexColor("#c9d6db")), ("VALIGN", (0,0), (-1,-1), "TOP")]))
+        qs = [q for q in PO[c["id"]] if q[4] == d["fig"]]
+        block = [P(esc(d["name"]), "h2"), P(esc(d["what"])), Spacer(1, 4), img, Spacer(1, 6)]
+        st += [KeepTogether(block), t, Spacer(1, 4), bullets(d["tips"])]
+        if qs:
+            st += [P(f"Exam questions that use {esc(d['name'])}", "small")]
+            st += [P(f"<font size='7.5' color='#5b6f78'>{q[0]}</font> {esc(q[1])} <b>Answer: {esc(q[2][q[3]])}</b>") for q in qs]
+        st += [Spacer(1, 12)]
+    return st
+
 def practice_exam(c, n, seed):
     qs = draw_exam(c["id"], seed)
     st = [PageBreak(), P(f"Practice exam {n}: real test questions", "h1"),
@@ -117,6 +138,13 @@ def course_pdf(c):
     st += [PageBreak(), P("Most commonly missed topics", "h1"), P(esc(D["note_missed"]), "small"), Spacer(1, 6)]
     for m in c["missed_topics"]:
         st += [KeepTogether([P(esc(m["topic"]), "h2"), P(esc(m["why"]))] + links(m["links"]))]
+    st += diagram_guide(c)
+    st += [PageBreak(), P("Video lessons", "h1"), P("Free video courses on YouTube. Scan or type the link on any device.", "small"), Spacer(1, 4)]
+    st += links(c["videos"])
+    vids = [l for les in c["lessons"] for l in les["links"] if l["title"].startswith("Video")]
+    seen = set(); vids = [v for v in vids if not (v["url"] in seen or seen.add(v["url"])) and v["url"] not in {x["url"] for x in c["videos"]}]
+    if vids:
+        st += [P("Topic videos", "h2")] + links(vids)
     for n, seed in ((1, 101), (2, 202)):
         st += practice_exam(c, n, seed)
     st += [PageBreak()]

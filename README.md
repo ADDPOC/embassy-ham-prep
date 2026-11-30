@@ -10,7 +10,11 @@ The Embassy Group's study program for the U.S. ham radio license exams. It works
   - **Practice exam:** built exactly like the real test (one random question from every group), a new mix every time, graded with a topic breakdown.
   - **Fix my misses:** drills only the questions answered wrong.
   - **Readiness check:** says "Ready to book" after 3 practice exams in a row at 85%+ and 80% of the pool mastered.
-- **Printable PDFs:** one per course (lessons plus two real-question practice exams with answer keys) and a formula and band-edge cheat sheet. **Open ... PDF to print** opens it in the PDF viewer (Ctrl+P to print). **Save a copy** saves it anywhere, for example to send to a phone.
+- **Read aloud:** a Listen button on every lesson, question, diagram and the cheat sheet, plus hands-free **Listen and learn** (reads a question, pauses, then reads the answer). Uses the computer's built-in voices, offline.
+- **Diagram guide:** every exam diagram, with each numbered part explained, tips for spotting symbols, and every question that uses it.
+- **Deep dive and Ask Claude:** a Deep dive button on lessons, questions, topics and diagrams, and an Ask Claude tutor for a back-and-forth conversation. In the Windows app these open a Claude chat in the browser with the question filled in (needs a free or paid Claude account).
+- **Video lessons:** free YouTube courses for each license, plus topic videos on each lesson.
+- **Printable PDFs:** one per course (lessons, diagram guide, video links, and two real-question practice exams with answer keys) and a formula and band-edge cheat sheet. **Open ... PDF to print** opens it in the PDF viewer (Ctrl+P to print). **Save a copy** saves it anywhere, for example to send to a phone.
 - **Progress:** tick off lessons as you finish them. Progress is saved on that PC.
 
 ## Share it with someone (no GitHub needed)

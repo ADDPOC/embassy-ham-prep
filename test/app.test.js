@@ -41,6 +41,11 @@ for (const c of data.courses) {
   }
   for (const s of new Set(rows.map((r) => r[0].slice(0, 2)))) assert(c.subelements[s], `${c.id} has no topic name for ${s}`);
 }
+// Diagram guide covers every figure the pools use, and video links are real YouTube links.
+const usedFigs = new Set(Object.values(pools).flat().map((r) => r[4]).filter(Boolean));
+const guideFigs = new Set(Object.values(data.diagrams).flat().map((d) => d.fig));
+for (const f of usedFigs) assert(guideFigs.has(f), `diagram guide is missing ${f}`);
+for (const c of data.courses) for (const v of c.videos) assert(/^https:\/\/www\.youtube\.com\//.test(v.url), `bad video link ${v.url}`);
 // Questions withdrawn by NCVEC must never appear.
 const all = new Set(Object.values(pools).flat().map((r) => r[0]));
 for (const w of ["G1A04", "G1C09", "G8C01", "G1E09", "G1C08", "G1C10", "G6B09", "E4D05", "E2A13"]) assert(!all.has(w), `withdrawn question ${w} is in the pool`);

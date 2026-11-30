@@ -31,6 +31,13 @@ Using it
 - Practice and study (bottom of each course): do Smart study daily, take
   practice exams, and fix your misses. Book your real exam when the app
   says "Ready to book".
+- Listen buttons read lessons and questions out loud. "Listen and learn"
+  reads a question, pauses so you can answer in your head, then reads the
+  answer. Good for the car.
+- Diagram guide (in each course) explains every exam diagram, part by part.
+- Deep dive and Ask Claude open a Claude chat in your web browser to explain
+  anything you're stuck on. You need a free Claude account (claude.ai).
+- Video lessons link to free YouTube courses.
 
 Updating
 --------
