@@ -1,0 +1,51 @@
+{
+  "name": "embassy-ham-prep",
+  "productName": "Embassy Ham License Prep",
+  "version": "1.0.0",
+  "description": "Embassy Ham License Prep: offline study courses for the Technician, General and Amateur Extra ham radio licenses",
+  "author": "The Embassy Group",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/app.test.js",
+    "dist": "electron-builder --win portable",
+    "dist:setup": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.embassygroup.hamprep",
+    "productName": "Embassy Ham License Prep",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Embassy Ham License Prep.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Embassy Ham License Prep",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "Embassy-Ham-License-Prep-Setup-${version}.exe"
+    }
+  }
+}

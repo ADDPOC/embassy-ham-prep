@@ -1,0 +1,119 @@
+import json
+from xml.sax.saxutils import escape as esc
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.units import inch
+from reportlab.lib import colors
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
+                                PageBreak, KeepTogether, ListFlowable, ListItem)
+
+D = json.load(open("content.json"))
+INK = colors.HexColor("#14313f")
+ACC = colors.HexColor("#b85c00")
+SOFT = colors.HexColor("#e9f0f2")
+WARN = colors.HexColor("#fbeee0")
+MUTED = colors.HexColor("#5b6f78")
+
+S = {
+ "title": ParagraphStyle("t", fontName="Helvetica-Bold", fontSize=24, leading=28, textColor=INK),
+ "tag": ParagraphStyle("tg", fontName="Helvetica", fontSize=11.5, leading=15, textColor=MUTED, spaceAfter=10),
+ "h1": ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=15, leading=19, textColor=INK, spaceBefore=12, spaceAfter=6),
+ "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=ACC, spaceBefore=8, spaceAfter=4),
+ "body": ParagraphStyle("b", fontName="Helvetica", fontSize=10, leading=13.5),
+ "small": ParagraphStyle("s", fontName="Helvetica", fontSize=8.5, leading=11, textColor=MUTED),
+ "box": ParagraphStyle("bx", fontName="Helvetica", fontSize=9.6, leading=13),
+ "link": ParagraphStyle("l", fontName="Helvetica", fontSize=9, leading=12, textColor=colors.HexColor("#0b5d7a")),
+}
+
+def P(t, s="body"): return Paragraph(t, S[s])
+
+def bullets(items):
+    return ListFlowable([ListItem(P(esc(i)), leftIndent=12) for i in items],
+                        bulletType="bullet", start="•", leftIndent=12, bulletFontSize=8)
+
+def boxed(label, text, bg):
+    t = Table([[P(f"<b>{label}</b><br/>{esc(text)}", "box")]], colWidths=[6.9*inch])
+    t.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,-1), bg), ("LEFTPADDING", (0,0), (-1,-1), 8),
+                           ("RIGHTPADDING", (0,0), (-1,-1), 8), ("TOPPADDING", (0,0), (-1,-1), 6),
+                           ("BOTTOMPADDING", (0,0), (-1,-1), 6)]))
+    return t
+
+def links(ls):
+    return [P(f'<link href="{l["url"]}">{esc(l["title"])}</link><br/><font size="7.5" color="#5b6f78">{esc(l["url"])}</font>', "link") for l in ls]
+
+def footer(title):
+    def f(c, doc):
+        c.saveState(); c.setFont("Helvetica", 8); c.setFillColor(MUTED)
+        c.drawString(0.8*inch, 0.5*inch, f"Ham License Prep  |  {title}")
+        c.drawRightString(7.7*inch, 0.5*inch, f"Page {doc.page}")
+        c.restoreState()
+    return f
+
+POOL = {
+ "tech": ("NCVEC 2026-2030 Technician question pool", "https://ncvec.org/index.php/2026-2030-technician-question-pool"),
+ "general": ("NCVEC 2023-2027 General question pool", "https://www.ncvec.org/index.php/2023-2027-general-question-pool-release"),
+ "extra": ("NCVEC 2024-2028 Extra question pool", "https://www.ncvec.org/index.php/2024-2028-extra-class-question-pool-release"),
+}
+
+def course_pdf(c):
+    fn = f"ham-prep-{c['id']}.pdf"
+    doc = SimpleDocTemplate(fn, pagesize=letter, leftMargin=0.8*inch, rightMargin=0.8*inch,
+                            topMargin=0.7*inch, bottomMargin=0.8*inch, title=f"{c['name']} License Prep")
+    st = [P(f"{esc(c['name'])} License Prep", "title"), P(esc(c["tagline"]), "tag")]
+    facts = [["Exam", f"{c['element']}: {c['questions']} questions, pass with {c['pass']} correct"],
+             ["Question pool", c["pool"]], ["Prerequisite", c["prereq"]], ["What it unlocks", c["unlocks"]]]
+    t = Table([[P(f"<b>{a}</b>", "box"), P(esc(b), "box")] for a, b in facts], colWidths=[1.4*inch, 5.5*inch])
+    t.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,-1), SOFT), ("VALIGN", (0,0), (-1,-1), "TOP"),
+                           ("LINEBELOW", (0,0), (-1,-2), 0.5, colors.white), ("TOPPADDING", (0,0), (-1,-1), 5)]))
+    st += [t, P("Study plan", "h1"), bullets(c["study_plan"])]
+    for i, l in enumerate(c["lessons"], 1):
+        st += [PageBreak() if i == 1 else Spacer(1, 10)]
+        st += [KeepTogether([P(f"Lesson {i}: {esc(l['title'])}", "h1"), bullets(l["points"])]), Spacer(1, 6),
+               boxed("Scenario", l["scenario"], SOFT), Spacer(1, 4),
+               boxed("Memory hook", l["hook"], SOFT), Spacer(1, 4),
+               boxed("Commonly missed", l["missed"], WARN), P("Read more", "h2")] + links(l["links"])
+    st += [PageBreak(), P("Most commonly missed topics", "h1"), P(esc(D["note_missed"]), "small"), Spacer(1, 6)]
+    for m in c["missed_topics"]:
+        st += [KeepTogether([P(esc(m["topic"]), "h2"), P(esc(m["why"]))] + links(m["links"]))]
+    st += [PageBreak(), P("Practice quiz", "h1"), P("Original questions written to match exam topics. Answers are on the next page.", "small"), Spacer(1, 6)]
+    for i, q in enumerate(c["quiz"], 1):
+        opts = "<br/>".join(f"&nbsp;&nbsp;{'ABCD'[j]}. {esc(o)}" for j, o in enumerate(q["options"]))
+        st.append(KeepTogether([P(f"<b>{i}. {esc(q['q'])}</b><br/>{opts}"), Spacer(1, 7)]))
+    st += [PageBreak(), P("Answer key", "h1")]
+    for i, q in enumerate(c["quiz"], 1):
+        st += [P(f"<b>{i}. {'ABCD'[q['a']]}</b> &nbsp;{esc(q['why'])}"), Spacer(1, 4)]
+    st += [P("Exam day checklist", "h1"), bullets(D["exam_day"]), P("Official sources", "h2")]
+    st += links([{"title": POOL[c["id"]][0], "url": POOL[c["id"]][1]},
+                 {"title": "HamStudy: find an exam session", "url": "https://hamstudy.org/sessions"},
+                 {"title": "ARRL: paying the FCC application fee", "url": "https://www.arrl.org/fcc-application-fee"},
+                 {"title": "ARRL withdrawn questions", "url": "https://www.arrl.org/withdrawn-questions"}])
+    doc.build(st, onFirstPage=footer(c["name"]), onLaterPages=footer(c["name"]))
+    return fn
+
+def cheat_pdf():
+    fn = "ham-prep-cheat-sheet.pdf"
+    doc = SimpleDocTemplate(fn, pagesize=letter, leftMargin=0.7*inch, rightMargin=0.7*inch,
+                            topMargin=0.6*inch, bottomMargin=0.7*inch, title="Ham Exam Cheat Sheet")
+    ch = D["cheat"]
+    def tbl(rows, widths, head):
+        t = Table([[P(f"<b>{h}</b>", "box") for h in head]] + [[P(esc(x), "box") for x in r] for r in rows], colWidths=widths)
+        t.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), SOFT), ("GRID", (0,0), (-1,-1), 0.4, colors.HexColor("#c9d6db")),
+                               ("VALIGN", (0,0), (-1,-1), "TOP")]))
+        return t
+    st = [P("Ham Exam Cheat Sheet", "title"), P("Formulas, prefixes, Q signals and band edges for all three exams. For study only; notes aren't allowed in the exam room.", "tag"),
+          P("Formulas", "h1"), tbl(ch["formulas"], [2*inch, 5.1*inch], ["Topic", "Formula"]),
+          P("Metric prefixes", "h1"), tbl(ch["prefixes"], [2*inch, 1*inch, 4.1*inch], ["Prefix", "Symbol", "Multiplier"]),
+          P("Q signals", "h1"), tbl(ch["qsignals"], [2*inch, 5.1*inch], ["Signal", "Meaning"]),
+          P("Voice sideband rule", "h1"), P("LSB below 10 MHz, USB at 10 MHz and above. Exception: 60 m uses USB."),
+          P("Technician HF privileges (200 W PEP)", "h1"),
+          P("80 m 3.525-3.600, 40 m 7.025-7.125, 15 m 21.025-21.200 MHz: CW only. 10 m 28.000-28.300: CW, RTTY, data. 10 m 28.300-28.500: CW and SSB voice."),
+          P("General voice segments (MHz)", "h1"),
+          P("160 m 1.800-2.000 | 75 m 3.800-4.000 | 40 m 7.175-7.300 | 20 m 14.225-14.350 | 17 m 18.110-18.168 | 15 m 21.275-21.450 | 12 m 24.930-24.990 | 10 m 28.300-29.700. 30 m: CW/data only, 200 W PEP. 60 m: 5351.5-5366.5 kHz at 9.15 W ERP plus four channels at 100 W ERP."),
+          P("Extra-only segments (MHz)", "h1"),
+          P("CW/data: 3.500-3.525, 7.000-7.025, 14.000-14.025, 21.000-21.025. Voice: 3.600-3.700, 14.150-14.175, 21.200-21.225. 7.125-7.175: Extra and Advanced."),
+          Spacer(1, 8), P("Always confirm current rules with the ARRL band chart: https://www.arrl.org/frequency-allocations", "small")]
+    doc.build(st, onFirstPage=footer("Cheat sheet"), onLaterPages=footer("Cheat sheet"))
+    return fn
+
+if __name__ == "__main__":
+    print([course_pdf(c) for c in D["courses"]] + [cheat_pdf()])

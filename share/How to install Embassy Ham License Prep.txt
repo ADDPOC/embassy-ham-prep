@@ -1,0 +1,37 @@
+HOW TO INSTALL EMBASSY HAM LICENSE PREP
+=======================================
+
+What it is
+----------
+A study program for the U.S. ham radio license exams: Technician, General
+and Amateur Extra. Each course has short lessons with real-world scenarios,
+the most commonly missed topics, a practice quiz, and printable PDFs.
+It works without internet. The study links open in your web browser.
+
+Install (Windows 10 or 11)
+--------------------------
+1. Double-click the file named Embassy-Ham-License-Prep-Setup-(version).exe
+2. If a blue window says "Windows protected your PC":
+   click "More info", then click "Run anyway".
+   (This shows up because the app is new and not yet known to Windows.
+   It is safe.)
+3. The app installs by itself and opens. An icon is added to your desktop
+   and Start menu.
+
+Using it
+--------
+- Pick your license at the top: Technician, General or Amateur Extra.
+  Start with Technician if you don't have a license yet.
+- Open a lesson, read it, then tick "Mark this lesson done".
+  Your progress is saved on this PC.
+- "Open ... PDF to print" opens the course in your PDF viewer.
+  Press Ctrl+P to print it.
+- "Save a copy" saves the PDF wherever you choose, for your phone or tablet.
+
+Updating
+--------
+Run a newer Setup file the same way. Your progress is kept.
+
+Uninstall
+---------
+Windows Settings > Apps > Installed apps > Embassy Ham License Prep > Uninstall.
