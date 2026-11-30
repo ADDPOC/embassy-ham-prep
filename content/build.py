@@ -47,7 +47,12 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, "make_pdfs.py"], check=True)
     data = json.load(open("content.json"))
     esc = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
-    page = open("template.html", encoding="utf-8").read().replace("__DATA__", esc(data)).replace("__POOLS__", esc(pools))
+    import tower
+    page = (open("template.html", encoding="utf-8").read()
+            .replace("__TOWER_HERO__", tower.svg(stroke="#e8f1f3", waves="#f0a14a", extra_attrs='preserveAspectRatio="xMaxYMax meet"'))
+            .replace("__TOWER_MINI__", tower.svg(stroke="currentColor", guy_opacity=0.5))
+            .replace("__TOWER_MASK__", tower.data_uri(stroke="#000"))
+            .replace("__DATA__", esc(data)).replace("__POOLS__", esc(pools)))
     open(os.path.join(app, "index.html"), "w", encoding="utf-8").write(page)
     for f in os.listdir("."):
         if f.endswith(".pdf"):

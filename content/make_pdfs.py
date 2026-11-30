@@ -15,8 +15,8 @@ WARN = colors.HexColor("#fbeee0")
 MUTED = colors.HexColor("#5b6f78")
 
 S = {
- "title": ParagraphStyle("t", fontName="Helvetica-Bold", fontSize=24, leading=28, textColor=INK),
- "tag": ParagraphStyle("tg", fontName="Helvetica", fontSize=11.5, leading=15, textColor=MUTED, spaceAfter=10),
+ "title": ParagraphStyle("t", fontName="Helvetica-Bold", fontSize=26, leading=30, textColor=colors.white, spaceBefore=6),
+ "tag": ParagraphStyle("tg", fontName="Helvetica", fontSize=11.5, leading=15, textColor=colors.HexColor("#c9d9de"), spaceAfter=10, rightIndent=2.4*inch),
  "h1": ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=15, leading=19, textColor=INK, spaceBefore=12, spaceAfter=6),
  "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=ACC, spaceBefore=8, spaceAfter=4),
  "body": ParagraphStyle("b", fontName="Helvetica", fontSize=10, leading=13.5),
@@ -41,8 +41,34 @@ def boxed(label, text, bg):
 def links(ls):
     return [P(f'<link href="{l["url"]}">{esc(l["title"])}</link><br/><font size="7.5" color="#5b6f78">{esc(l["url"])}</font>', "link") for l in ls]
 
+import tower
+
+BAND = 1.8 * inch
+def cover_band(c, doc):
+    """Dark night-sky band with the lattice tower across the top of the first page."""
+    W, H = letter
+    c.saveState()
+    c.setFillColor(colors.HexColor("#0b1d26")); c.rect(0, H - BAND, W, BAND, stroke=0, fill=1)
+    c.setFillColor(colors.HexColor("#f0a14a")); c.rect(0, H - BAND, W, 2, stroke=0, fill=1)
+    p = c.beginPath(); p.rect(0, H - BAND, W, BAND); c.clipPath(p, stroke=0, fill=0)
+    k = (BAND * 2.1) / 1070; ox = W - 1.55 * inch - 200 * k; oy = H - 0.12 * inch
+    c.setStrokeColor(colors.white); c.setStrokeAlpha(0.32); c.setLineCap(1)
+    for x1, y1, x2, y2, w, kind in tower.segments():
+        c.setLineWidth(max(0.4, w * k * 1.4))
+        c.line(ox + x1 * k, oy - (y1 + 70) * k, ox + x2 * k, oy - (y2 + 70) * k)
+    c.setStrokeColor(colors.HexColor("#f0a14a")); c.setStrokeAlpha(0.75); c.setLineWidth(1.6)
+    tx, ty = ox + 200 * k, oy - 104 * k
+    for r in (38, 66, 94):
+        rr = r * k * 1.2
+        c.arc(tx - rr, ty - rr, tx + rr, ty + rr, 150, 60); c.arc(tx - rr, ty - rr, tx + rr, ty + rr, -30, 60)
+    c.setFillColor(colors.HexColor("#f0a14a")); c.setFillAlpha(0.9); c.circle(tx, ty, 2.4, stroke=0, fill=1)
+    c.setFillAlpha(1); c.setFillColor(colors.HexColor("#f0a14a")); c.setFont("Helvetica-Bold", 7.5)
+    c.drawString(0.8 * inch, H - 0.42 * inch, "THE EMBASSY GROUP  \u00b7  AMATEUR RADIO")
+    c.restoreState()
+
 def footer(title):
     def f(c, doc):
+        if doc.page == 1: cover_band(c, doc)
         c.saveState(); c.setFont("Helvetica", 8); c.setFillColor(MUTED)
         c.drawString(0.8*inch, 0.5*inch, f"Ham License Prep  |  {title}")
         c.drawRightString(7.7*inch, 0.5*inch, f"Page {doc.page}")
@@ -122,7 +148,7 @@ def course_pdf(c):
     fn = f"ham-prep-{c['id']}.pdf"
     doc = SimpleDocTemplate(fn, pagesize=letter, leftMargin=0.8*inch, rightMargin=0.8*inch,
                             topMargin=0.7*inch, bottomMargin=0.8*inch, title=f"{c['name']} License Prep")
-    st = [P(f"{esc(c['name'])} License Prep", "title"), P(esc(c["tagline"]), "tag")]
+    st = [P(f"{esc(c['name'])} License Prep", "title"), P(esc(c["tagline"]), "tag"), Spacer(1, 0.32 * inch)]
     facts = [["Exam", f"{c['element']}: {c['questions']} questions, pass with {c['pass']} correct"],
              ["Question pool", c["pool"]], ["Prerequisite", c["prereq"]], ["What it unlocks", c["unlocks"]]]
     t = Table([[P(f"<b>{a}</b>", "box"), P(esc(b), "box")] for a, b in facts], colWidths=[1.4*inch, 5.5*inch])
@@ -166,7 +192,7 @@ def cheat_pdf():
         t.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), SOFT), ("GRID", (0,0), (-1,-1), 0.4, colors.HexColor("#c9d6db")),
                                ("VALIGN", (0,0), (-1,-1), "TOP")]))
         return t
-    st = [P("Ham Exam Cheat Sheet", "title"), P("Formulas, prefixes, Q signals and band edges for all three exams. For study only; notes aren't allowed in the exam room.", "tag"),
+    st = [P("Ham Exam Cheat Sheet", "title"), P("Formulas, prefixes, Q signals and band edges for all three exams. For study only; notes aren't allowed in the exam room.", "tag"), Spacer(1, 0.12 * inch),
           P("Formulas", "h1"), tbl(ch["formulas"], [2*inch, 5.1*inch], ["Topic", "Formula"]),
           P("Metric prefixes", "h1"), tbl(ch["prefixes"], [2*inch, 1*inch, 4.1*inch], ["Prefix", "Symbol", "Multiplier"]),
           P("Q signals", "h1"), tbl(ch["qsignals"], [2*inch, 5.1*inch], ["Signal", "Meaning"]),

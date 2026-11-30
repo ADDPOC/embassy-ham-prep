@@ -53,6 +53,6 @@ Check [NCVEC](https://www.ncvec.org/) and the [ARRL withdrawn questions page](ht
 | `main.js`, `preload.js` | The desktop app window and its PDF buttons |
 | `app/` | The study page and PDFs the app shows |
 | `content/` | Source for the lessons, PDFs and page (`content.py`, `make_pdfs.py`, `template.html`, `build.py`) |
-| `assets/` | App icon |
+| `assets/` | App icon (made by `content/make_icon.py` from the tower drawing in `content/tower.py`) |
 | `share/` | Install steps that go out with each Release |
 | `test/` | Checks run before every build |
