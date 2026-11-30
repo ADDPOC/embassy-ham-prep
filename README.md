@@ -25,6 +25,11 @@ GitHub builds a normal Windows installer: **Embassy-Ham-License-Prep-Setup-<vers
 
 A new Release is made by itself whenever the version number in `package.json` changes on `main`. You can also make one any time: [Actions](../../actions) tab → **Build Windows installer** → **Run workflow**.
 
+## Updates for everyone
+The app has an **Update** button (top of the window, under the title). It also checks quietly each time it opens and shows a green box when a new version is out. One click downloads the new Setup file from this repository's [Releases](../../releases) and installs it; progress is kept.
+- To ship an update: raise `version` in `package.json` and push to `main`. GitHub builds the installer and makes the Release, and everyone's app offers it.
+- This needs the repository to be **public**, so anyone can download Releases without signing in.
+
 ## Build it on your own PC (optional)
 Double-click **Build Embassy Ham License Prep.bat**. It needs [Node.js LTS](https://nodejs.org). It builds **Embassy Ham License Prep.exe** (a single file, no install needed), puts an icon on your desktop and starts the program.
 

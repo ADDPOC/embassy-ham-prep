@@ -1,7 +1,7 @@
 {
   "name": "embassy-ham-prep",
   "productName": "Embassy Ham License Prep",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Embassy Ham License Prep: offline study courses for the Technician, General and Amateur Extra ham radio licenses",
   "author": "The Embassy Group",
   "main": "main.js",
@@ -21,6 +21,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "update.js",
       "app/**/*",
       "assets/**/*",
       "package.json"

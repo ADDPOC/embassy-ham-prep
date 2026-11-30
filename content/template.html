@@ -101,6 +101,7 @@ tr.weak td{background:var(--accent-soft)}
 .ans.bad{color:var(--bad);border:1px solid var(--bad)}
 .ans.good{color:var(--ok);border:1px solid var(--ok);font-weight:600}
 .jump{font-weight:600}
+.updoffer{border:2px solid var(--ok);border-radius:6px;padding:10px 12px;margin:6px 0 10px;background:var(--panel)}
 button.listen{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;font-size:.88rem;color:var(--c,var(--accent));border-color:currentColor;background:transparent}
 button.listen .ico{display:inline-flex}
 .qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
@@ -157,6 +158,7 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted)}
 <div class="wrap">
  <h1>Ham License Prep</h1>
  <p class="lede">Simple, scenario-based courses for all three U.S. amateur radio licenses. Each course follows the current FCC question pool, points you to free official sources, and comes as a printable PDF.</p>
+ <div id="updbar" hidden></div>
  <div class="dial" aria-hidden="true"><div class="ticks"></div><div id="segs"></div><div class="needle" id="needle"></div></div>
  <div class="diallabel" aria-hidden="true"><span>Entry</span><span>Full privileges</span></div>
  <nav id="tabs" aria-label="Courses"></nav>
@@ -853,5 +855,41 @@ function render(){
  $("#view").replaceChildren(c?course(c):cheat());
 }
 addEventListener("hashchange",()=>{Speech.stop();render();scrollTo({top:0})});
+
+// ---------- Updates (Windows app only; the web page always shows the newest version) ----------
+(async()=>{
+ if(!window.hamApp || !window.hamApp.checkUpdate) return;
+ const bar = $("#updbar");
+ const ver = await window.hamApp.version().catch(()=>"");
+ const info = h("span",{class:"status"});
+ const checkBtn = h("button",{type:"button",text:"Check for updates"});
+ const offer = h("div",{class:"updoffer"}); offer.hidden = true;
+ bar.append(h("div",{class:"row",style:"margin:6px 0"},h("span",{class:"status",text:`Version ${ver}`}),checkBtn,info), offer);
+ bar.hidden = false;
+ let busy = false;
+ async function check(quiet){
+  if(busy) return; busy = true; checkBtn.disabled = true; if(!quiet) info.textContent = "Checking...";
+  const r = await window.hamApp.checkUpdate().catch(()=>({error:"Couldn't check for updates."}));
+  busy = false; checkBtn.disabled = false;
+  if(r.error){ if(!quiet) info.textContent = r.error; return; }
+  if(!r.newer){ info.textContent = quiet ? "" : "You have the latest version."; offer.hidden = true; return; }
+  info.textContent = "";
+  const prog = h("span",{class:"status"});
+  const go = h("button",{type:"button",class:"primary",text:`Update to version ${r.latest}`});
+  go.onclick = async ()=>{
+   go.disabled = true; checkBtn.disabled = true; prog.textContent = "Downloading... 0%";
+   const off = window.hamApp.onUpdateProgress(p=>{ prog.textContent = p>=100 ? "Download complete. Installing..." : `Downloading... ${p}%`; });
+   const res = await window.hamApp.installUpdate().catch(()=>({error:"The update didn't finish. Try again."}));
+   if(res.ok){ prog.textContent = "Installing. The app will close and reopen in a moment. Your progress is kept."; return; }
+   off(); go.disabled = false; checkBtn.disabled = false; prog.textContent = res.error;
+  };
+  offer.replaceChildren(h("b",{text:`Version ${r.latest} is ready.`})," ",
+   h("span",{class:"status",text:`You have ${r.current}. Updating keeps your progress.`}),
+   h("div",{class:"row",style:"margin:8px 0 0"},go,h("button",{type:"button",text:"What's new",onclick:()=>window.hamApp.openReleasePage()}),prog));
+  offer.hidden = false;
+ }
+ checkBtn.onclick = ()=>check(false);
+ setTimeout(()=>check(true), 2500);   // quiet check when the app opens
+})();
 render();
 </script>

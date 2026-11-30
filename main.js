@@ -1,8 +1,10 @@
 // Embassy Ham License Prep: desktop app shell.
 // Shows app/index.html in a window. Works fully offline.
-const { app, BrowserWindow, ipcMain, shell, dialog, Menu } = require("electron");
+const { app, BrowserWindow, ipcMain, shell, dialog, Menu, net } = require("electron");
 const path = require("path");
 const fs = require("fs");
+const { spawn } = require("child_process");
+const { LATEST_URL, readRelease, isTrustedAssetUrl } = require("./update");
 
 const APP_DIR = path.join(__dirname, "app");
 const PDF_FILES = ["ham-prep-tech.pdf", "ham-prep-general.pdf", "ham-prep-extra.pdf", "ham-prep-cheat-sheet.pdf"];
@@ -81,6 +83,64 @@ ipcMain.handle("save-pdf", async (e, name) => {
   if (canceled || !filePath) return null;
   fs.writeFileSync(filePath, fs.readFileSync(src));
   return filePath;
+});
+
+// ---------- Updates: check GitHub Releases, download the new Setup file, run it ----------
+let lastCheck = null;
+let downloading = false;
+
+ipcMain.handle("app-version", () => app.getVersion());
+
+ipcMain.handle("check-update", async () => {
+  try {
+    const r = await net.fetch(LATEST_URL, { headers: { "Accept": "application/vnd.github+json", "User-Agent": "Embassy-Ham-License-Prep" } });
+    if (!r.ok) return { error: r.status === 404 ? "No published updates found yet." : `GitHub answered ${r.status}. Try again later.` };
+    lastCheck = readRelease(await r.json(), app.getVersion());
+    return lastCheck;
+  } catch (e) {
+    return { error: "Couldn't reach GitHub. Check your internet connection." };
+  }
+});
+
+ipcMain.handle("install-update", async (e) => {
+  if (downloading) return { error: "Already downloading." };
+  if (!lastCheck || !lastCheck.newer || !lastCheck.asset || !isTrustedAssetUrl(lastCheck.asset.url)) return { error: "Check for updates first." };
+  downloading = true;
+  const send = (pct) => { if (!e.sender.isDestroyed()) e.sender.send("update-progress", pct); };
+  const dir = path.join(app.getPath("temp"), "Embassy Ham License Prep");
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, lastCheck.asset.name);
+  try {
+    const r = await net.fetch(lastCheck.asset.url, { headers: { "User-Agent": "Embassy-Ham-License-Prep" } });
+    if (!r.ok || !r.body) throw new Error("download failed: " + r.status);
+    const total = lastCheck.asset.size || Number(r.headers.get("content-length")) || 0;
+    const out = fs.createWriteStream(file);
+    const reader = r.body.getReader();
+    let got = 0, lastPct = -1;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      got += value.length;
+      if (!out.write(Buffer.from(value))) await new Promise((res) => out.once("drain", res));
+      const pct = total ? Math.floor((got / total) * 100) : 0;
+      if (pct !== lastPct) { lastPct = pct; send(pct); }
+    }
+    await new Promise((res, rej) => { out.end(res); out.on("error", rej); });
+    if (total && fs.statSync(file).size !== total) throw new Error("incomplete download");
+    // The Setup file installs over this copy and reopens the app. Quit so it can replace our files.
+    spawn(file, [], { detached: true, stdio: "ignore" }).unref();
+    setTimeout(() => app.quit(), 800);
+    return { ok: true };
+  } catch (err) {
+    downloading = false;
+    try { fs.unlinkSync(file); } catch (_) {}
+    return { error: "The download didn't finish. Check your internet connection and try again." };
+  }
+});
+
+ipcMain.handle("open-release-page", () => {
+  const url = (lastCheck && lastCheck.page) || "https://github.com/ADDPOC/embassy-ham-prep/releases/latest";
+  if (/^https:\/\/github\.com\/ADDPOC\/embassy-ham-prep\//.test(url)) shell.openExternal(url);
 });
 
 app.whenReady().then(() => {

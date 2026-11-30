@@ -41,7 +41,9 @@ Using it
 
 Updating
 --------
-Run a newer Setup file the same way. Your progress is kept.
+The app checks for updates when it opens. When a new version is out, a green
+box appears at the top: click "Update to version ...". You can also click
+"Check for updates" any time. Your progress is kept.
 
 Uninstall
 ---------

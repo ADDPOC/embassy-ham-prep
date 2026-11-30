@@ -62,4 +62,17 @@ for (const p of pdfs) {
 // The installer's icon is there.
 assert(fs.existsSync(path.join(root, "assets", "icon.ico")), "assets/icon.ico is missing");
 
+// Update helpers
+const upd = require(path.join(root, "update.js"));
+assert.strictEqual(upd.compareVersions("1.10.0", "1.9.3"), 1);
+assert.strictEqual(upd.compareVersions("v1.2.0", "1.2.0"), 0);
+assert.strictEqual(upd.compareVersions("1.2.0", "1.3.0"), -1);
+assert(upd.isTrustedAssetUrl("https://github.com/ADDPOC/embassy-ham-prep/releases/download/v1.3.0/Embassy-Ham-License-Prep-Setup-1.3.0.exe"));
+assert(!upd.isTrustedAssetUrl("https://evil.example.com/ADDPOC/embassy-ham-prep/releases/download/v1/x.exe"));
+assert(!upd.isTrustedAssetUrl("https://github.com/someone-else/repo/releases/download/v1/x.exe"));
+const rel = upd.readRelease({ tag_name: "v9.9.9", html_url: "https://github.com/ADDPOC/embassy-ham-prep/releases/tag/v9.9.9",
+  assets: [{ name: "Embassy-Ham-License-Prep-Setup-9.9.9.exe", size: 5, browser_download_url: "https://github.com/ADDPOC/embassy-ham-prep/releases/download/v9.9.9/Embassy-Ham-License-Prep-Setup-9.9.9.exe" }] }, JSON.parse(read("package.json")).version);
+assert(rel.newer && rel.asset && rel.latest === "9.9.9", "release reading failed");
+assert(!upd.readRelease({ tag_name: "v0.0.1", assets: [] }, "1.0.0").newer);
+
 console.log("All app checks passed.");
