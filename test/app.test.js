@@ -12,7 +12,7 @@ const main = read("main.js");
 
 // The page has its course data baked in (no internet needed).
 assert(!html.includes("__DATA__"), "app/index.html still has the __DATA__ placeholder; run content/build.py");
-const m = html.match(/const DATA = (\{.*?\});\n/s);
+const m = html.match(/const DATA = (\{.*?\});\r?\n/s);
 assert(m, "course data not found in app/index.html");
 const data = JSON.parse(m[1].replace(/<\\\//g, "</"));
 assert.deepStrictEqual(data.courses.map((c) => c.id), ["tech", "general", "extra"]);
