@@ -47,11 +47,12 @@ COURSES = [
  "prereq": "None. Anyone of any age can test.",
  "unlocks": "All amateur bands above 50 MHz at up to 1,500 W PEP, plus limited HF: CW on parts of 80, 40 and 15 m, and CW, data and voice on part of 10 m (200 W PEP on HF).",
  "study_plan": [
-  "Week 1: Lessons 1-3 (rules, privileges, operating). Do 50 flashcards a day on HamStudy.",
-  "Week 2: Lessons 4-6 (electricity, propagation, antennas). Practice the math out loud.",
-  "Week 3: Lessons 7-8 (safety, modes). Take one full practice exam every day.",
-  "Book the exam once you score 85% or better on three practice exams in a row.",
+  "Week 1: Lessons 1-3 (rules, privileges, operating). Then 20 Smart study questions a day.",
+  "Week 2: Lessons 4-6 (electricity, propagation, antennas). Keep doing Smart study every day; drill any topic that shows up weak.",
+  "Week 3: Lessons 7-8 (safety, modes). One practice exam a day, then Fix my misses right after.",
+  "Book your exam when the app says Ready: 3 practice exams in a row at 30 or better (85%) and 80% of the pool mastered.",
  ],
+ "subelements": {"T1": "FCC rules and your license", "T2": "Operating procedures", "T3": "Radio waves and propagation", "T4": "Station setup and operation", "T5": "Electrical principles and math", "T6": "Electronic components and schematics", "T7": "Station equipment and troubleshooting", "T8": "Modes, satellites and digital", "T9": "Antennas and feed lines", "T0": "Safety"},
  "lessons": [
   {"title": "Rules and your license",
    "points": [
@@ -164,18 +165,6 @@ COURSES = [
   {"topic": "RF exposure factors", "why": "Duty cycle and the 30-300 MHz range trip people up.", "links": link("arrl_rf", "fcc_rf")},
   {"topic": "New in the 2026 pool", "why": "DMR, Winlink, FT8 privileges, license renewal timing and 10 m beacons are new topics older study guides miss.", "links": link("hambook", "hs_tech")},
  ],
- "quiz": [
-  {"q": "Your radio is set to 146.520 MHz. About what wavelength is that?", "options": ["70 centimeters", "2 meters", "6 meters", "10 meters"], "a": 1, "why": "300 / 146.52 = about 2.05 m."},
-  {"q": "A radio draws 2 A from a 12 V supply. How much power is it using?", "options": ["6 W", "14 W", "24 W", "48 W"], "a": 2, "why": "P = E x I = 12 x 2 = 24 W."},
-  {"q": "12 V is across a 4-ohm resistor. What is the current?", "options": ["0.33 A", "3 A", "8 A", "48 A"], "a": 1, "why": "I = E / R = 12 / 4 = 3 A."},
-  {"q": "How often must you give your call sign during a long contact?", "options": ["Every 5 minutes", "Every 10 minutes and at the end", "Only at the start", "Every 30 minutes"], "a": 1, "why": "At least every 10 minutes and at the end of the contact."},
-  {"q": "Where can a Technician use SSB voice on HF?", "options": ["14.225-14.350 MHz", "7.125-7.300 MHz", "28.300-28.500 MHz", "21.275-21.450 MHz"], "a": 2, "why": "Technician HF voice is only on 10 m, 28.300-28.500 MHz."},
-  {"q": "What is the usual repeater offset on 2 m?", "options": ["100 kHz", "600 kHz", "1.6 MHz", "5 MHz"], "a": 1, "why": "600 kHz on 2 m; 5 MHz on 70 cm."},
-  {"q": "1,500 kHz is the same as:", "options": ["15 MHz", "1.5 MHz", "150 MHz", "0.15 MHz"], "a": 1, "why": "1,000 kHz = 1 MHz."},
-  {"q": "Which range has the lowest RF exposure limits because the body absorbs it most?", "options": ["3-30 MHz", "30-300 MHz", "300-3,000 MHz", "Above 3 GHz"], "a": 1, "why": "Whole-body resonance makes 30-300 MHz the most absorbed range."},
-  {"q": "How long is a quarter-wave vertical for 146 MHz?", "options": ["About 6 inches", "About 19 inches", "About 39 inches", "About 6 feet"], "a": 1, "why": "234 / 146 = 1.6 ft, about 19 inches."},
-  {"q": "Someone's life is in immediate danger. What radio communication may you use?", "options": ["Only repeaters", "Only your licensed bands", "Any means necessary", "Only after FCC approval"], "a": 2, "why": "Part 97 allows any means of radio communication when life or property is in immediate danger."},
- ],
 },
 # ---------------------------------------------------------------- GENERAL
 {
@@ -188,11 +177,12 @@ COURSES = [
  "prereq": "Technician (Element 2). You can take both exams the same day.",
  "unlocks": "Most of every HF band (160 through 10 m), 1,500 W PEP (200 W PEP on 30 m), and the ability to be a VE for Technician exams.",
  "study_plan": [
-  "Week 1: Lessons 1-2 (privileges, operating). Write your own band chart from memory each day.",
-  "Week 2: Lessons 3-4 (propagation, electrical). Check the live K-index and solar flux daily on NOAA.",
-  "Week 3: Lessons 5-7 (signals, antennas, safety). One full practice exam a day.",
-  "Book the exam after three practice scores of 85% or better.",
+  "Week 1: Lessons 1-2 (privileges, operating). Then 20 Smart study questions a day. Write the band chart from memory each morning.",
+  "Week 2: Lessons 3-4 (propagation, electrical). Smart study every day; check the live K-index on NOAA to make it real.",
+  "Week 3: Lessons 5-7 (signals, antennas, safety). One practice exam a day, then Fix my misses right after.",
+  "Book your exam when the app says Ready: 3 practice exams in a row at 30 or better (85%) and 80% of the pool mastered.",
  ],
+ "subelements": {"G1": "FCC rules", "G2": "Operating procedures", "G3": "Radio wave propagation", "G4": "Amateur radio practices", "G5": "Electrical principles", "G6": "Circuit components", "G7": "Practical circuits", "G8": "Signals and emissions", "G9": "Antennas and feed lines", "G0": "Electrical and RF safety"},
  "lessons": [
   {"title": "General privileges and rules",
    "points": [
@@ -292,18 +282,6 @@ COURSES = [
   {"topic": "Digital mode specifics", "why": "Questions ask about shift, bandwidth and protocol names.", "links": link("hs")},
   {"topic": "Withdrawn questions", "why": "Some General pool questions were removed; don't study them.", "links": link("arrl_withdrawn", "ncvec_gen")},
  ],
- "quiz": [
-  {"q": "Where can a General use voice on 20 m?", "options": ["14.000-14.150 MHz", "14.150-14.350 MHz", "14.225-14.350 MHz", "14.025-14.150 MHz"], "a": 2, "why": "General phone on 20 m is 14.225-14.350 MHz."},
-  {"q": "What is the maximum power on 30 m?", "options": ["50 W PEP", "100 W PEP", "200 W PEP", "1,500 W PEP"], "a": 2, "why": "30 m is limited to 200 W PEP."},
-  {"q": "A high K-index means:", "options": ["Great HF conditions", "A disturbed geomagnetic field", "Many sunspots", "The D layer is gone"], "a": 1, "why": "High K means geomagnetic disturbance, which hurts HF."},
-  {"q": "Why is 80 m hard to use at noon?", "options": ["The F2 layer disappears", "The D layer absorbs it", "The MUF is too low", "Sporadic E blocks it"], "a": 1, "why": "Daytime D layer absorption hits the low bands."},
-  {"q": "100 W into an amplifier with 10 dB gain gives:", "options": ["110 W", "200 W", "1,000 W", "10,000 W"], "a": 2, "why": "10 dB = 10 times power."},
-  {"q": "What does QRL? mean?", "options": ["Please send slower", "Is this frequency in use?", "What is your location?", "Change frequency"], "a": 1, "why": "QRL? asks if the frequency is busy."},
-  {"q": "Which sideband is normal for 20 m voice?", "options": ["LSB", "USB", "Either", "DSB"], "a": 1, "why": "USB at 10 MHz and above."},
-  {"q": "A sine wave is 100 V peak. What is its RMS value?", "options": ["50 V", "70.7 V", "141 V", "200 V"], "a": 1, "why": "RMS = peak x 0.707."},
-  {"q": "Two 100-ohm resistors in parallel equal:", "options": ["50 ohms", "100 ohms", "200 ohms", "25 ohms"], "a": 0, "why": "Two equal resistors in parallel give half."},
-  {"q": "As a General VE, which exams can you give?", "options": ["Technician only", "Technician and General", "All exams", "None"], "a": 0, "why": "General VEs may administer the Technician exam only."},
- ],
 },
 # ---------------------------------------------------------------- EXTRA
 {
@@ -316,11 +294,12 @@ COURSES = [
  "prereq": "General (Elements 2 and 3).",
  "unlocks": "All amateur frequencies, including the Extra-only CW and voice segments, and the ability to be a VE for all exams.",
  "study_plan": [
-  "Weeks 1-2: Lessons 1-3 (rules, operating, propagation). These are the easier points; lock them in.",
-  "Weeks 3-4: Lessons 4-5 (AC math, components). Work problems on paper with a calculator.",
-  "Weeks 5-6: Lessons 6-8 (antennas, signals, safety). Daily practice exams.",
-  "Book the exam after three practice scores of 85% or better. The Extra pool is about 600 questions, so start early.",
+  "Weeks 1-2: Lessons 1-3 (rules, operating, propagation). 25 Smart study questions a day; these are your easiest points.",
+  "Weeks 3-4: Lessons 4-5 (AC math, components). Work the math questions on paper with a calculator, using Smart study on E5 and E7.",
+  "Weeks 5-6: Lessons 6-8 (antennas, signals, safety). One practice exam a day, then Fix my misses right after.",
+  "Book your exam when the app says Ready: 3 practice exams in a row at 43 or better (85%) and 80% of the pool mastered. The Extra pool is about 600 questions, so start early.",
  ],
+ "subelements": {"E1": "FCC rules", "E2": "Operating procedures", "E3": "Radio wave propagation", "E4": "Amateur practices and test equipment", "E5": "Electrical principles", "E6": "Circuit components", "E7": "Practical circuits", "E8": "Signals and emissions", "E9": "Antennas and transmission lines", "E0": "Safety"},
  "lessons": [
   {"title": "Extra privileges and rules",
    "points": [
@@ -431,18 +410,6 @@ COURSES = [
   {"topic": "Receiver performance specs", "why": "Similar terms (IMD, blocking, noise figure) are easy to confuse.", "links": link("hs")},
   {"topic": "VE and special regulations", "why": "Detailed rules that only appear in the Extra pool.", "links": link("part97", "ncvec_extra")},
  ],
- "quiz": [
-  {"q": "Inductive reactance of 10 microhenries at 7 MHz is about:", "options": ["44 ohms", "440 ohms", "4,400 ohms", "4.4 ohms"], "a": 1, "why": "XL = 2 x pi x 7,000,000 x 0.00001 = about 440 ohms."},
-  {"q": "Resonant frequency of 10 microhenries and 100 picofarads:", "options": ["503 kHz", "5.03 MHz", "50.3 MHz", "1.59 MHz"], "a": 1, "why": "f = 1 / (2 pi sqrt(1e-15)) = about 5.03 MHz."},
-  {"q": "A capacitor charges through a resistor. After one time constant it reaches:", "options": ["36.8%", "50%", "63.2%", "99%"], "a": 2, "why": "One time constant charges to 63.2%."},
-  {"q": "An antenna rated 6 dBd has how much gain in dBi?", "options": ["3.85 dBi", "6 dBi", "8.15 dBi", "12 dBi"], "a": 2, "why": "dBi = dBd + 2.15."},
-  {"q": "Inverting op-amp with Rf = 100k and Rin = 10k. Gain magnitude:", "options": ["0.1", "10", "11", "110"], "a": 1, "why": "Gain = -Rf / Rin = -10."},
-  {"q": "A shorted quarter-wave stub looks like what at its input?", "options": ["A short", "An open circuit", "50 ohms", "A capacitor"], "a": 1, "why": "A quarter-wave line inverts the load: short becomes open."},
-  {"q": "Each extra ADC bit adds about how much dynamic range?", "options": ["1 dB", "3 dB", "6 dB", "10 dB"], "a": 2, "why": "About 6 dB per bit."},
-  {"q": "Which segment is Extra-only CW on 20 m?", "options": ["14.000-14.025 MHz", "14.025-14.150 MHz", "14.150-14.175 MHz", "14.175-14.225 MHz"], "a": 0, "why": "The bottom 25 kHz is Extra only."},
-  {"q": "Minimum number of VEs at an exam session:", "options": ["1", "2", "3", "5"], "a": 2, "why": "At least three VEs."},
-  {"q": "Which filter has the flattest passband?", "options": ["Chebyshev", "Elliptical", "Butterworth", "Notch"], "a": 2, "why": "Butterworth is maximally flat."},
- ],
 },
 ]
 
@@ -456,7 +423,7 @@ EXAM_DAY = [
 
 NOTE_MISSED = ("The FCC and NCVEC don't publish statistics on which exam questions are missed most. "
                "The topics listed here are the ones instructors and practice-test sites report as the most common trouble spots. "
-               "HamStudy tracks your own weak questions as you study; use it to find yours.")
+               "The practice section below tracks your own weak spots and drills them until you have them.")
 
 CHEAT = {
  "formulas": [

@@ -1,11 +1,11 @@
-import json
+import json, os, random
 from xml.sax.saxutils import escape as esc
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-                                PageBreak, KeepTogether, ListFlowable, ListItem)
+                                PageBreak, KeepTogether, ListFlowable, ListItem, Image)
 
 D = json.load(open("content.json"))
 INK = colors.HexColor("#14313f")
@@ -55,6 +55,48 @@ POOL = {
  "extra": ("NCVEC 2024-2028 Extra question pool", "https://www.ncvec.org/index.php/2024-2028-extra-class-question-pool-release"),
 }
 
+PO = json.load(open("pools.json"))
+FIG_DIR = os.path.join("..", "app", "figures")
+
+def sort_key(g):  # pool order: T1..T9, then T0
+    return g[0] + ("Z" if g[1] == "0" else g[1]) + g[2:]
+
+def draw_exam(cid, seed):
+    """One question at random from every group, like the real exam (fixed seed so each PDF build is repeatable)."""
+    rnd = random.Random(seed)
+    groups = {}
+    for row in PO[cid]:
+        groups.setdefault(row[0][:3], []).append(row)
+    return [rnd.choice(groups[g]) for g in sorted(groups, key=sort_key)]
+
+def practice_exam(c, n, seed):
+    qs = draw_exam(c["id"], seed)
+    st = [PageBreak(), P(f"Practice exam {n}: real test questions", "h1"),
+          P(esc(f"{len(qs)} questions from the official {c['pool'].split(',')[0]}, one from each question group, the same way your real exam is built. "
+                f"Pass with {c['pass']} correct. Circle your answers, then check them with the key at the end. The app makes a new exam every time."), "small"),
+          Spacer(1, 6)]
+    for i, (qid, text, ans, cor, fig, ref) in enumerate(qs, 1):
+        block = [P(f"<b>{i}.</b> <font size='7.5' color='#5b6f78'>{qid}</font><br/><b>{esc(text)}</b>")]
+        if fig:
+            img = Image(os.path.join(FIG_DIR, fig))
+            w = min(3.6 * inch, img.imageWidth)
+            img.drawHeight = img.imageHeight * w / img.imageWidth; img.drawWidth = w
+            block += [Spacer(1, 3), img]
+        block.append(P("<br/>".join(f"&nbsp;&nbsp;&nbsp;{'ABCD'[j]}. {esc(o)}" for j, o in enumerate(ans))))
+        block.append(Spacer(1, 8))
+        st.append(KeepTogether(block))
+    st += [Spacer(1, 6), P(f"Answer key: practice exam {n}", "h2")]
+    rows, row = [], []
+    for i, q in enumerate(qs, 1):
+        row.append(f"{i}. {'ABCD'[q[3]]}")
+        if len(row) == 10: rows.append(row); row = []
+    if row: rows.append(row + [""] * (10 - len(row)))
+    t = Table(rows, colWidths=[0.69 * inch] * 10)
+    t.setStyle(TableStyle([("FONT", (0,0), (-1,-1), "Helvetica-Bold", 9), ("GRID", (0,0), (-1,-1), 0.4, colors.HexColor("#c9d6db")),
+                           ("BACKGROUND", (0,0), (-1,-1), SOFT)]))
+    st += [t]
+    return st
+
 def course_pdf(c):
     fn = f"ham-prep-{c['id']}.pdf"
     doc = SimpleDocTemplate(fn, pagesize=letter, leftMargin=0.8*inch, rightMargin=0.8*inch,
@@ -75,13 +117,9 @@ def course_pdf(c):
     st += [PageBreak(), P("Most commonly missed topics", "h1"), P(esc(D["note_missed"]), "small"), Spacer(1, 6)]
     for m in c["missed_topics"]:
         st += [KeepTogether([P(esc(m["topic"]), "h2"), P(esc(m["why"]))] + links(m["links"]))]
-    st += [PageBreak(), P("Practice quiz", "h1"), P("Original questions written to match exam topics. Answers are on the next page.", "small"), Spacer(1, 6)]
-    for i, q in enumerate(c["quiz"], 1):
-        opts = "<br/>".join(f"&nbsp;&nbsp;{'ABCD'[j]}. {esc(o)}" for j, o in enumerate(q["options"]))
-        st.append(KeepTogether([P(f"<b>{i}. {esc(q['q'])}</b><br/>{opts}"), Spacer(1, 7)]))
-    st += [PageBreak(), P("Answer key", "h1")]
-    for i, q in enumerate(c["quiz"], 1):
-        st += [P(f"<b>{i}. {'ABCD'[q['a']]}</b> &nbsp;{esc(q['why'])}"), Spacer(1, 4)]
+    for n, seed in ((1, 101), (2, 202)):
+        st += practice_exam(c, n, seed)
+    st += [PageBreak()]
     st += [P("Exam day checklist", "h1"), bullets(D["exam_day"]), P("Official sources", "h2")]
     st += links([{"title": POOL[c["id"]][0], "url": POOL[c["id"]][1]},
                  {"title": "HamStudy: find an exam session", "url": "https://hamstudy.org/sessions"},

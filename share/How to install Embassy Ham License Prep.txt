@@ -5,7 +5,8 @@ What it is
 ----------
 A study program for the U.S. ham radio license exams: Technician, General
 and Amateur Extra. Each course has short lessons with real-world scenarios,
-the most commonly missed topics, a practice quiz, and printable PDFs.
+the most commonly missed topics, every real exam question from the
+official question pools, and printable PDFs.
 It works without internet. The study links open in your web browser.
 
 Install (Windows 10 or 11)
@@ -27,6 +28,9 @@ Using it
 - "Open ... PDF to print" opens the course in your PDF viewer.
   Press Ctrl+P to print it.
 - "Save a copy" saves the PDF wherever you choose, for your phone or tablet.
+- Practice and study (bottom of each course): do Smart study daily, take
+  practice exams, and fix your misses. Book your real exam when the app
+  says "Ready to book".
 
 Updating
 --------

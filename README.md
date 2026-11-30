@@ -5,8 +5,12 @@ The Embassy Group's study program for the U.S. ham radio license exams. It works
 - **Three courses:** Technician (2026-2030 pool), General (2023-2027 pool) and Amateur Extra (2024-2028 pool).
 - **Simple lessons:** each one has the key facts, a real-world scenario, a memory hook, what people commonly miss, and links to free public sources.
 - **Most commonly missed topics** for each license, with links to official and free explanations.
-- **Practice quiz** for each course that shows the right answer and why.
-- **Printable PDFs:** one per course plus a formula and band-edge cheat sheet. **Open ... PDF to print** opens it in the PDF viewer (Ctrl+P to print). **Save a copy** saves it anywhere, for example to send to a phone.
+- **The real exam questions:** every question in the official NCVEC pools (409 Technician, 423 General, 599 Extra), with the diagrams.
+  - **Smart study:** 20 at a time. Brings back missed and unseen questions until each is answered right twice in a row. Can focus on one topic.
+  - **Practice exam:** built exactly like the real test (one random question from every group), a new mix every time, graded with a topic breakdown.
+  - **Fix my misses:** drills only the questions answered wrong.
+  - **Readiness check:** says "Ready to book" after 3 practice exams in a row at 85%+ and 80% of the pool mastered.
+- **Printable PDFs:** one per course (lessons plus two real-question practice exams with answer keys) and a formula and band-edge cheat sheet. **Open ... PDF to print** opens it in the PDF viewer (Ctrl+P to print). **Save a copy** saves it anywhere, for example to send to a phone.
 - **Progress:** tick off lessons as you finish them. Progress is saved on that PC.
 
 ## Share it with someone (no GitHub needed)
@@ -21,9 +25,9 @@ A new Release is made by itself whenever the version number in `package.json` ch
 Double-click **Build Embassy Ham License Prep.bat**. It needs [Node.js LTS](https://nodejs.org). It builds **Embassy Ham License Prep.exe** (a single file, no install needed), puts an icon on your desktop and starts the program.
 
 ## Changing the course content
-All lessons, quizzes and links live in `content/content.py`. After editing it:
-1. Run `python content/build.py` (needs Python and `pip install reportlab`). This rebuilds `app/index.html` and the PDFs in `app/`.
-2. Run `npm test` to check everything still matches.
+All lessons and links live in `content/content.py`. The official question pools live in `content/pools/` (from [russolsen/ham_radio_question_pool](https://github.com/russolsen/ham_radio_question_pool), a machine-readable copy of the [NCVEC](https://www.ncvec.org/) pools). When NCVEC releases a new pool or withdraws questions, replace the JSON and figures there. After any change:
+1. Run `python content/build.py` (needs Python and `pip install reportlab`). This rebuilds `app/index.html`, `app/figures/` and the PDFs in `app/`.
+2. Run `npm test`. It checks every question, figure and topic, and that no withdrawn question slipped in.
 3. Raise the `version` in `package.json` and push. GitHub builds a new installer.
 
 ## Keeping it current

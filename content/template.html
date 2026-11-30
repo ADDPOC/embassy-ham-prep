@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Ham License Prep</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -83,7 +84,31 @@ a{color:var(--c,var(--accent))}
 .opts button.right{border-color:var(--ok);color:var(--ok);font-weight:600}
 .opts button.wrong{border-color:var(--bad);color:var(--bad)}
 .why{font-size:.9rem;color:var(--muted);margin-top:8px}
-.score{font-family:var(--display);font-stretch:85%;font-size:1.2rem}
+.opts button.picked{border-color:var(--c);box-shadow:inset 3px 0 0 var(--c);font-weight:600}
+.opts button:disabled{cursor:default}
+.qid{font:500 .75rem var(--mono);color:var(--muted);margin-bottom:4px}
+.fig{margin:6px 0 10px;background:#ffffff;border:1px solid var(--line);border-radius:6px;padding:8px;max-width:520px}
+.fig img{display:block;width:100%;height:auto}
+.chip{display:inline-block;font:600 .8rem var(--mono);padding:2px 8px;border-radius:999px;margin:0 4px 4px 0;border:1px solid currentColor}
+.chip.pass{color:var(--ok)} .chip.fail{color:var(--bad)}
+.chip.big{font-size:1rem;padding:4px 12px}
+.hist{font-size:.9rem;margin-top:10px}
+.result{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.bignum{font-family:var(--display);font-stretch:85%;font-size:2.4rem;font-weight:800}
+tr.weak td{background:var(--accent-soft)}
+.ans{font-size:.93rem;padding:6px 10px;border-radius:4px;margin-top:6px}
+.ans.bad{color:var(--bad);border:1px solid var(--bad)}
+.ans.good{color:var(--ok);border:1px solid var(--ok);font-weight:600}
+.jump{font-weight:600}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0;display:flex;flex-direction:column}
+.mode p{font-size:.9rem;color:var(--muted);margin:6px 0;flex:1}
+.mode .row{margin:6px 0 0}
+select{font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:100%;min-width:0;flex:1 1 140px}
+.ready{border-radius:6px;padding:10px 12px;margin:8px 0;font-size:.95rem;background:var(--soft)}
+.ready.pass{border:1px solid var(--ok);color:var(--ok);font-weight:600}
+details.reset{margin-top:12px;font-size:.9rem}
+details.reset summary{cursor:pointer;color:var(--muted)}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;background:var(--panel);font-size:.93rem}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
@@ -100,11 +125,12 @@ footer{margin-top:36px;font-size:.82rem;color:var(--muted)}
  <div class="diallabel" aria-hidden="true"><span>Entry</span><span>Full privileges</span></div>
  <nav id="tabs" aria-label="Courses"></nav>
  <main id="view"></main>
- <footer>Pool dates, fees and 60 m rules checked October 2026. Always confirm with <a href="https://www.ncvec.org/" target="_blank" rel="noopener">NCVEC</a> and the <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97" target="_blank" rel="noopener">FCC Part 97 rules</a> before your exam.</footer>
+ <footer>Question pools, fees and 60 m rules checked November 2026. Always confirm with <a href="https://www.ncvec.org/" target="_blank" rel="noopener">NCVEC</a> and the <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97" target="_blank" rel="noopener">FCC Part 97 rules</a> before your exam.</footer>
 </div>
 
 <script>
 const DATA = __DATA__;
+const POOLS = __POOLS__;
 const COLORS = {tech:"var(--tech)",general:"var(--general)",extra:"var(--extra)",cheat:"var(--accent)"};
 const PDFS = {tech:"ham-prep-tech.pdf",general:"ham-prep-general.pdf",extra:"ham-prep-extra.pdf",cheat:"ham-prep-cheat-sheet.pdf"};
 const VIEWS = [...DATA.courses.map(c=>({id:c.id,name:c.name,sub:`${c.questions} questions`})),{id:"cheat",name:"Cheat sheet",sub:"Formulas and bands"}];
@@ -165,34 +191,183 @@ function course(c){
   h("p",{class:"note",text:"Question pool: "+c.pool}),
   h("div",{class:"unlock"},h("b",{text:"What it unlocks: "}),c.unlocks),
   pdfRow(c.id,c.name),
+  h("p",{},h("a",{href:"#exam-"+c.id,class:"jump",text:"Jump to the practice exam (real test questions)",onclick:e=>{e.preventDefault();document.getElementById("exam-"+c.id).scrollIntoView({behavior:"smooth"})}})),
   h("div",{class:"row"},h("div",{class:"progress"},h("div",{class:"bar"},bar),ptxt)),
   h("h2",{text:"Study plan"}),h("ol",{class:"plan"},c.study_plan.map(s=>h("li",{text:s}))),
   h("h2",{text:"Lessons"}),h("p",{class:"note",text:"Tap a lesson to open it. Each one has the key facts, a real-world scenario, a memory hook, and free links."}),lessons,
   h("h2",{text:"Most commonly missed topics"}),h("p",{class:"note",text:DATA.note_missed}),
   h("div",{class:"mt"},c.missed_topics.map(m=>h("div",{},h("h3",{text:m.topic}),h("p",{text:m.why}),linkList(m.links)))),
-  quiz(c),
+  exam(c),
   h("h2",{text:"Exam day"}),h("ul",{},DATA.exam_day.map(s=>h("li",{text:s}))),
   linkList([{title:"HamStudy: find an exam session",url:"https://hamstudy.org/sessions"},{title:"ARRL: paying the FCC fee",url:"https://www.arrl.org/fcc-application-fee"},{title:"HamStudy flashcards and full practice exams",url:"https://hamstudy.org"}])
  );
 }
 
-function quiz(c){
- const wrap=h("div",{});
- const build=()=>{
-  let right=0,answered=0;const score=h("span",{class:"score"});
-  const upd=()=>score.textContent=`${right} / ${answered} correct`+(answered===c.quiz.length?(right>=8?" - passing pace":" - review the lessons above"):"");
-  upd();
-  const qs=c.quiz.map((q,i)=>{
-   const why=h("div",{class:"why"});why.hidden=true;
-   const btns=q.options.map((o,j)=>h("button",{text:`${"ABCD"[j]}. ${o}`,onclick:()=>{
-    if(btns[0].disabled)return;answered++;if(j===q.a)right++;
-    btns.forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add("right");else if(k===j)b.classList.add("wrong")});
-    why.textContent=(j===q.a?"Correct. ":"Not quite. ")+q.why;why.hidden=false;upd()}}));
-   return h("div",{class:"q"},h("p",{text:`${i+1}. ${q.q}`}),h("div",{class:"opts"},btns),why);
+// ---------- Practice exams from the official question pool ----------
+// Each pool row: [id, question, [A,B,C,D], correctIndex, figureFile, ruleRefs]
+const POOL = {};
+for (const [k,rows] of Object.entries(POOLS)) POOL[k] = rows.map(r=>({id:r[0],q:r[1],a:r[2],c:r[3],fig:r[4],ref:r[5]}));
+const shuffle = arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const groupOf = q=>q.id.slice(0,3);   // T1A, G4C, E7F ...
+const subOf = q=>q.id.slice(0,2);     // T1, G4, E7 ...
+
+// The real exam: one question picked at random from every group, in pool order.
+function drawExam(id){
+ const byGroup = {};
+ for (const q of POOL[id]) (byGroup[groupOf(q)] ||= []).push(q);
+ return Object.keys(byGroup).sort(sortIds).map(g=>byGroup[g][Math.floor(Math.random()*byGroup[g].length)]);
+}
+// Pool order is T1..T9 then T0 (safety comes last).
+function sortIds(a,b){const k=s=>s[0]+(s[1]==="0"?"Z":s[1])+s.slice(2);return k(a)<k(b)?-1:k(a)>k(b)?1:0}
+
+function figureEl(q){
+ return q.fig ? h("figure",{class:"fig"},h("img",{src:"figures/"+q.fig,alt:"Figure "+q.fig.replace(".png","").toUpperCase(),loading:"lazy"})) : null;
+}
+
+function exam(c){
+ const wrap = h("div",{id:"exam-"+c.id});
+ const statKey = "hamprep-stats-"+c.id, histKey = "hamprep-scores-"+c.id, studyKey = "hamprep-study-"+c.id;
+ // Per-question record: -1 = missed last time, 1 = right once, 2+ = mastered (right twice or more in a row).
+ const stats = store.get(statKey)||{};
+ const save = ()=>store.set(statKey,stats);
+ const record = (q,ok)=>{ stats[q.id] = ok ? Math.max(stats[q.id]||0,0)+1 : -1; save(); };
+ const pool = POOL[c.id];
+ const byId = Object.fromEntries(pool.map(q=>[q.id,q]));
+ const nGroups = new Set(pool.map(groupOf)).size;
+ const readyPct = 0.85;
+ const missedIds = ()=>pool.filter(q=>stats[q.id]===-1).map(q=>q.id);
+ const mastered = ()=>pool.filter(q=>(stats[q.id]||0)>=2).length;
+ const seen = ()=>pool.filter(q=>q.id in stats).length;
+
+ // Smart study: missed first, then never-seen, then right-only-once; mastered ones only to fill.
+ function smartSet(topic,n=20){
+  const list = topic ? pool.filter(q=>subOf(q)===topic) : pool;
+  const tier = q=>{const s=stats[q.id]; return s===-1?0 : s===undefined?1 : s===1?2 : 3};
+  const tiers=[[],[],[],[]]; for(const q of list) tiers[tier(q)].push(q);
+  return tiers.flatMap(shuffle).slice(0,n);
+ }
+
+ function readiness(){
+  const hist = store.get(histKey)||[];
+  const need = Math.ceil(c.questions*readyPct);
+  const last3 = hist.slice(-3);
+  const streak = last3.length===3 && last3.every(s=>s>=need);
+  const m = mastered(), pct = Math.round(m/pool.length*100);
+  let msg, cls;
+  if(streak && pct>=80){msg=`Ready to book your exam. Your last 3 practice exams were all ${need}+ and you've mastered ${pct}% of the pool.`;cls="pass"}
+  else if(streak){msg=`Your exam scores are passing-ready (last 3 all ${need}+). Keep using Smart study until you've mastered at least 80% of the pool for a safety margin.`;cls="pass"}
+  else {msg=`Goal before you book: 3 practice exams in a row at ${need} or more out of ${c.questions} (85%), and 80% of the pool mastered.`;cls=""}
+  return {msg,cls,need,hist,m,pct};
+ }
+
+ function start(){
+  const r = readiness();
+  const study = h("input",{type:"checkbox",id:"study-"+c.id});
+  study.checked = !!store.get(studyKey);
+  study.addEventListener("change",()=>store.set(studyKey,study.checked));
+  const topics = [...new Set(pool.map(subOf))].sort(sortIds);
+  const topicSel = h("select",{id:"topic-"+c.id},h("option",{value:"",text:"All topics"}),topics.map(t=>h("option",{value:t,text:`${t} ${c.subelements[t]||""}`})));
+  const miss = missedIds().length;
+  const mbar = h("i",{style:`width:${r.pct}%`});
+  wrap.replaceChildren(
+   h("h2",{text:"Practice and study (real test questions)"}),
+   h("p",{class:"note",text:`Every question here comes from the official ${c.pool.split(",")[0]} (${pool.length} questions), the same pool your real exam is drawn from. The real test picks one question at random from each of the ${nGroups} groups, so the surest way to pass is to know the whole pool. Smart study gets you there.`}),
+   h("div",{class:"progress",style:"margin:10px 0"},h("div",{class:"bar"},mbar),h("span",{text:`${r.m} of ${pool.length} mastered (${r.pct}%)  ·  ${seen()} seen  ·  ${miss} to fix`})),
+   h("div",{class:"ready "+r.cls},r.msg),
+   h("div",{class:"modes"},
+    h("div",{class:"mode"},h("h3",{text:"1. Smart study"}),h("p",{text:"20 questions at a time. Brings back the ones you missed or haven't seen until you get each right twice in a row. Shows the answer right away."}),
+     h("div",{class:"row"},topicSel,h("button",{class:"primary",text:"Start smart study",onclick:()=>take(smartSet(topicSel.value),"study",true)}))),
+    h("div",{class:"mode"},h("h3",{text:"2. Practice exam"}),h("p",{text:`A full ${c.questions}-question exam built exactly like the real one. A new mix every time. Graded at the end with a topic breakdown.`}),
+     h("div",{class:"row"},h("button",{class:"primary",text:`Start a practice exam`,onclick:()=>take(drawExam(c.id),"exam",study.checked)})),
+     h("label",{class:"check",for:"study-"+c.id},study,"Show the answer after each question")),
+    h("div",{class:"mode"},h("h3",{text:"3. Fix my misses"}),h("p",{text:"Only the questions you got wrong last time you saw them. Each one you get right comes off the list."}),
+     h("div",{class:"row"},h("button",{class:"primary",text:`Drill missed (${miss})`,onclick:()=>take(shuffle(missedIds().map(i=>byId[i])).slice(0,50),"study",true),...(miss?{}:{disabled:""})})))
+   ),
+   r.hist.length ? h("div",{class:"hist"},h("b",{text:"Recent practice exams: "}),r.hist.slice(-8).reverse().map(s=>h("span",{class:"chip "+(s>=r.need?"pass":s>=c.pass?"":"fail"),text:`${s}/${c.questions}`}))) : null,
+   h("details",{class:"reset"},h("summary",{text:"Start over"}),h("p",{class:"note",text:"Clears your progress, missed list and scores for this course on this device."}),
+    h("button",{text:"Clear my progress",onclick:()=>{for(const k in stats)delete stats[k];save();store.set(histKey,[]);start()}}))
+  );
+ }
+
+ function take(qs, kind, instant){
+  const picks = new Array(qs.length).fill(-1);
+  const count = h("span",{class:"status"});
+  let right = 0;
+  const updCount = ()=>count.textContent = `${picks.filter(p=>p>=0).length} of ${qs.length} answered`+(instant?`  ·  ${right} right`:"");
+  const confirmMsg = h("span",{class:"status"});
+  let armed = false;
+  const grade = h("button",{class:"primary",text:kind==="exam"?"Grade my exam":"Finish",onclick:()=>{
+   const left = picks.filter(p=>p<0).length;
+   if(left && !armed && kind==="exam"){armed=true;confirmMsg.textContent=`${left} unanswered. They count as wrong. Click again to grade anyway.`;return}
+   finish(qs,picks,kind,instant);
+  }});
+  const items = qs.map((q,i)=>{
+   const fb = h("div",{class:"why"}); fb.hidden = true;
+   const btns = q.a.map((t,j)=>h("button",{text:`${"ABCD"[j]}. ${t}`,onclick:()=>{
+    if(instant && picks[i]>=0) return;
+    picks[i]=j; armed=false; confirmMsg.textContent="";
+    btns.forEach((b,k)=>b.classList.toggle("picked",k===j));
+    if(instant){
+     const ok=j===q.c; if(ok) right++; record(q,ok);
+     btns.forEach((b,k)=>{b.disabled=true;b.classList.remove("picked");if(k===q.c)b.classList.add("right");else if(k===j)b.classList.add("wrong")});
+     fb.textContent = ok ? "Correct." : `Not quite. The answer is ${"ABCD"[q.c]}: ${q.a[q.c]}`; fb.hidden=false;
+    }
+    updCount();
+   }}));
+   return h("div",{class:"q"},
+    h("div",{class:"qid",text:`${i+1} of ${qs.length}  ·  ${q.id}`}),
+    h("p",{text:q.q}), figureEl(q), h("div",{class:"opts"},btns), fb);
   });
-  wrap.replaceChildren(h("h2",{text:"Practice quiz"}),h("p",{class:"note",text:"Original questions written to match exam topics. For the real pool questions, take HamStudy's full practice exams."}),h("div",{class:"row"},score,h("button",{text:"Reset quiz",onclick:build})),...qs);
- };
- build();return wrap;
+  updCount();
+  const title = {exam:"Practice exam",study:"Study session"}[kind];
+  wrap.replaceChildren(
+   h("h2",{text:title}),
+   h("p",{class:"note",text:kind==="exam"?`Pass with ${c.pass} of ${c.questions} correct. There's no time limit on the real test, so take your time and read every answer.`:"Read all four answers before you pick. When you miss one, read the right answer out loud once; it sticks better."}),
+   h("div",{class:"row"},count,h("button",{text:"Quit",onclick:start})),
+   ...items,
+   h("div",{class:"row"},grade,confirmMsg)
+  );
+  wrap.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+
+ function finish(qs,picks,kind,instant){
+  let right=0; const bySub={}; const wrong=[];
+  qs.forEach((q,i)=>{
+   const ok = picks[i]===q.c; if(ok) right++; else wrong.push([q,picks[i]]);
+   const s = (bySub[subOf(q)] ||= {ok:0,n:0}); s.n++; if(ok) s.ok++;
+   if(!instant && picks[i]>=0) record(q,ok);      // instant mode already recorded each answer
+   if(!instant && picks[i]<0) record(q,false);
+  });
+  if(kind==="exam"){const hist=store.get(histKey)||[];hist.push(right);store.set(histKey,hist.slice(-20))}
+  const passed = right>=c.pass;
+  const r = readiness();
+  const subs = Object.keys(bySub).sort(sortIds);
+  const weakest = subs.filter(s=>bySub[s].ok<bySub[s].n).sort((a,b)=>bySub[a].ok/bySub[a].n-bySub[b].ok/bySub[b].n)[0];
+  wrap.replaceChildren(
+   h("h2",{text:kind==="exam"?"Your result":"Session results"}),
+   h("div",{class:"result"},h("span",{class:"bignum",text:`${right} / ${qs.length}`}),
+     kind==="exam"?h("span",{class:"chip big "+(passed?"pass":"fail"),text:passed?"PASS":"NOT YET"}):null,
+     h("span",{class:"status",text:kind==="exam"?(passed?`You needed ${c.pass}.`:`You need ${c.pass}.`):`${missedIds().length} questions on your fix list.`})),
+   h("div",{class:"ready "+r.cls},r.msg),
+   h("h3",{text:"By topic",style:"margin-top:16px"}),
+   h("div",{class:"tbl"},h("table",{},h("thead",{},h("tr",{},h("th",{text:"Topic"}),h("th",{text:"Correct"}))),
+    h("tbody",{},subs.map(s=>{const v=bySub[s];return h("tr",{class:v.ok<v.n?"weak":""},h("td",{text:`${s} ${c.subelements[s]||""}`}),h("td",{class:"mono",text:`${v.ok} of ${v.n}`}))})))),
+   h("div",{class:"row"},
+    weakest?h("button",{class:"primary",text:`Smart study: ${weakest} ${c.subelements[weakest]||""}`,onclick:()=>take(smartSet(weakest),"study",true)}):null,
+    h("button",{class:weakest?"":"primary",text:"Take another exam",onclick:()=>take(drawExam(c.id),"exam",!!store.get(studyKey))}),
+    h("button",{text:"Back",onclick:start})),
+   wrong.length ? h("h3",{text:`Review what you missed (${wrong.length})`,style:"margin-top:16px"}) : h("p",{class:"note",text:"Perfect score. Nothing to review."}),
+   ...wrong.map(([q,p])=>h("div",{class:"q"},
+     h("div",{class:"qid",text:q.id+(q.ref?"  ·  Rule "+q.ref:"")}),
+     h("p",{text:q.q}), figureEl(q),
+     h("div",{class:"ans bad",text:p>=0?`Your answer: ${"ABCD"[p]}. ${q.a[p]}`:"You left this one blank."}),
+     h("div",{class:"ans good",text:`Correct: ${"ABCD"[q.c]}. ${q.a[q.c]}`})))
+  );
+  wrap.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+
+ start();
+ return wrap;
 }
 
 function cheat(){
